@@ -63,7 +63,7 @@ function showQuote() {
 
 function quoteText(quote) {
   return [
-    'Ясно · кошторис прибирання (демо)',
+    'Ясно · кошторис прибирання',
     `Площа: ${quote.area} м²`,
     `Частота: ${quote.regular ? 'раз на два тижні' : 'разово'}`,
     `Базове прибирання: ${money(quote.base)}`,

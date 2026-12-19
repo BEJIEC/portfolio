@@ -116,7 +116,7 @@ function changeCart(id, change) {
 function orderText() {
   const items = cartContents();
   return [
-    'ЖАР · замовлення (демо)',
+    'ЖАР · склад замовлення',
     ...items.map((item) => `${item.name}, 250 г × ${item.quantity} — ${money(item.subtotal)}`),
     `Разом: ${money(totalOf(items))}`,
   ].join('\n');

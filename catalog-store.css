@@ -96,6 +96,7 @@ dialog::backdrop{background:#2b201a80}
 .secondary{margin-top:6px;color:var(--ink);background:#ebdfcf;font-size:13px}
 .secondary .icon{width:17px;height:17px}
 .cart-foot button:disabled{opacity:.45;cursor:default}
+.order-note{margin-top:8px;color:var(--muted);font-size:12px}
 #cart-feedback{margin-top:7px;color:#713528;font-size:12px}
 #manual-order{width:100%;margin-top:7px;min-height:130px;resize:vertical}
 @media(max-width:1050px){.shell{width:calc(100% - 62px)}.hero-copy{padding-left:23px}.packshot{height:150px}.packshot img{height:138px}}

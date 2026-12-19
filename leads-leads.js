@@ -1,5 +1,5 @@
 const $ = (id) => document.getElementById(id);
-const rows = sampleLeads.map((row) => [...row]);
+const rows = initialLeads.map((row) => [...row]);
 let filter = 'all';
 let editing = -1;
 
@@ -28,7 +28,7 @@ function openRow(index) {
 }
 
 function render() {
-  const cutoff = LeadRules.day($('report-date').value) || sampleDate;
+  const cutoff = LeadRules.day($('report-date').value) || initialDate;
   const entries = LeadRules.inspect(rows, cutoff).map((entry, index) => ({ ...entry, index }));
   const totals = LeadRules.stats(entries);
   $('stats').replaceChildren(...[
@@ -83,7 +83,7 @@ $('filters').addEventListener('click', (event) => {
 });
 $('search').addEventListener('input', render);
 $('report-date').addEventListener('change', (event) => {
-  if (!LeadRules.day(event.target.value)) event.target.value = sampleDate;
+  if (!LeadRules.day(event.target.value)) event.target.value = initialDate;
   render();
 });
 $('close').addEventListener('click', () => $('edit').close());

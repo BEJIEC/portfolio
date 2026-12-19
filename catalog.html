@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="catalog-store.css">
 <script src="catalog-store.js" defer></script>
 </head>
-<body><div style="background:#262626;color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;font:500 13px/1.35 system-ui,sans-serif"><a id="vk-home" style="color:white;text-decoration:none;padding:3px 0" href="index.html">← До портфоліо</a><span id="vk-label" style="opacity:.8">Демо</span></div><script>if(new URLSearchParams(location.search).get("lang")==="en"){const home=document.getElementById("vk-home");home.href+="?lang=en";home.textContent="← Portfolio";document.getElementById("vk-label").textContent="Demo · UA"}</script>
+<body><div style="background:#262626;color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;font:500 13px/1.35 system-ui,sans-serif"><a id="vk-home" style="color:white;text-decoration:none;padding:3px 0" href="index.html">← До портфоліо</a><span id="vk-label" style="opacity:.8">Владислав</span></div><script>if(new URLSearchParams(location.search).get("lang")==="en"){const home=document.getElementById("vk-home");home.href+="?lang=en";home.textContent="← Portfolio";document.getElementById("vk-label").textContent="Vladyslav"}</script>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c.7 4 4.9 6.3 6.3 9.1 2.5 4.7-.6 10.2-6.3 10.2-4.1 0-7-2.9-7-6.8 0-3.3 2.1-5.4 4-7 .1 2.2 1 3.9 2.4 4.4.9-2.9 1.4-6.4.6-9.9Z" fill="currentColor"/></symbol>
   <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l1.5 12H3.5L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/></symbol>
@@ -55,7 +55,7 @@
   </section>
   <section class="about" id="about"><h2>Про обсмажку</h2><p>Для еспресо — профілі з виразною солодкістю й щільним тілом. Для фільтра — світліша обсмажка, що розкриває фруктові та квіткові ноти. У каталозі всі пачки по 250 г.</p></section>
 </main>
-<footer class="shell footer"><a class="brand" href="#top"><svg class="icon flame"><use href="#flame"/></svg>ЖАР<span>.</span></a><p>Демо магазину вигаданої кавової обсмажки</p><a href="#catalog">До каталогу <svg class="icon"><use href="#arrow"/></svg></a></footer>
+<footer class="shell footer"><a class="brand" href="#top"><svg class="icon flame"><use href="#flame"/></svg>ЖАР<span>.</span></a><p>Кава для еспресо й фільтра</p><a href="#catalog">До каталогу <svg class="icon"><use href="#arrow"/></svg></a></footer>
 <dialog id="cart" aria-labelledby="cart-heading">
   <div class="cart-head"><h2 id="cart-heading">Ваш кошик</h2><button id="close-cart" class="round" type="button" aria-label="Закрити кошик"><svg class="icon"><use href="#close"/></svg></button></div>
   <p id="empty-cart" class="empty-cart">Кошик порожній. Додайте зерно з каталогу.</p>
@@ -64,6 +64,7 @@
     <div class="cart-total"><span>Разом</span><output id="cart-total">0 ₴</output></div>
     <button type="button" id="copy-order">Скопіювати замовлення</button>
     <button type="button" id="download-order" class="secondary"><svg class="icon"><use href="#download"/></svg> Завантажити .txt</button>
+    <p class="order-note">Кошик формує список для копіювання чи завантаження. Замовлення не надсилається.</p>
     <p id="cart-feedback" role="status"></p>
     <textarea id="manual-order" readonly hidden aria-label="Текст замовлення"></textarea>
   </div>

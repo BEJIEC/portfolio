@@ -86,8 +86,8 @@ function confirm() {
   if (time === null || !available(time) || booking) return;
   booking = { service, barber, week, day, time };
   message("Підтверджую " + dateLabel() + " о " + times[time], "user");
-  message("Запис підтверджено ✓\n" + services[service].name + " · " + barbers[barber] +
-    "\n" + dateLabel() + ", " + times[time] + " · " + services[service].price + " ₴");
+  message("Час вибрано ✓\n" + services[service].name + " · " + barbers[barber] +
+    "\n" + dateLabel() + ", " + times[time] + " · " + services[service].price + " ₴\nЗапис залишиться в цьому вікні й не надійде до салону.");
   step = "booked";
   time = null;
   render();

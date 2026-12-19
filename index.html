@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Владислав — сайти, Telegram-боти, Excel та Google Sheets для малого бізнесу. Приклади робіт і демо.">
+<meta name="description" content="Владислав — сайти, Telegram-боти, Excel та Google Sheets для малого бізнесу.">
 <title>Владислав · Портфоліо</title>
 <style>
 :root {
@@ -99,7 +99,7 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
         <div class="card-body">
           <h3>Ясно · Прибирання квартир</h3>
           <p>Скільки коштує прибрати квартиру на 65 м²? А якщо ще помити вікна й духовку? У калькуляторі можна одразу побачити різницю.</p>
-          <a class="open" href="cleaning.html" aria-label="Відкрити демо сервісу Ясно">Відкрити демо <span aria-hidden="true">↗</span></a>
+          <a class="open" href="cleaning.html" aria-label="Розрахувати вартість">Розрахувати вартість <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article class="card">
@@ -110,7 +110,7 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
         <div class="card-body">
           <h3>ЗРІЗ · Бот для барбершопу</h3>
           <p>У Марка є вільне вікно на 11:30. Спробуйте записатися в чаті, а потім скасувати візит. Побачите, як цей час знову з’явиться в розкладі.</p>
-          <a class="open" href="barber.html" aria-label="Відкрити демо бота ЗРІЗ">Відкрити демо <span aria-hidden="true">↗</span></a>
+          <a class="open" href="barber.html" aria-label="Відкрити чат">Відкрити чат <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article class="card">
@@ -121,7 +121,7 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
         <div class="card-body">
           <h3>ЖАР · Крамниця кави</h3>
           <p>Як знайти каву, якщо з усього опису запам’ятався тільки фундук? Я додав пошук за смаком. Спробуйте ввести «фундук» у каталозі.</p>
-          <a class="open" href="catalog.html" aria-label="Відкрити демо магазину кави">Відкрити демо <span aria-hidden="true">↗</span></a>
+          <a class="open" href="catalog.html" aria-label="Переглянути каву">Переглянути каву <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </div>
@@ -149,7 +149,7 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
         <div class="card-body">
           <h3>Дашборд продажів</h3>
           <p>Виторг зріс. Стало більше замовлень чи люди стали витрачати більше за раз? Щоб це було видно, я поставив поруч виторг, кількість замовлень і середній чек.</p>
-          <a class="open" href="sales-Sales_Dashboard_Sample.xlsx" download aria-label="Завантажити Excel-дашборд продажів">Завантажити Excel <span aria-hidden="true">↓</span></a>
+          <a class="open" href="sales-Sales_Dashboard.xlsx" download aria-label="Завантажити Excel-дашборд продажів">Завантажити Excel <span aria-hidden="true">↓</span></a>
         </div>
       </article>
       <article class="card">
@@ -160,13 +160,13 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
         <div class="card-body">
           <h3>Міні-CRM у Google Sheets</h3>
           <p>Повторну заявку я залишаю в таблиці. Раптом клієнт додав щось важливе? Однакові адреси позначені, тож обидва звернення легко знайти.</p>
-          <a class="open" href="leads.html" aria-label="Відкрити демо міні-CRM">Відкрити демо <span aria-hidden="true">↗</span></a>
+          <a class="open" href="leads.html" aria-label="Відкрити заявки">Відкрити заявки <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     </div>
   </section>
 </main>
-<footer class="wrap">Усі шість робіт — демо. Навіть якщо ви записалися до Марка, на стрижку можна не йти.</footer>
+<footer class="wrap">Владислав · Сайти, боти й таблиці</footer>
 
 <dialog id="preview" aria-labelledby="preview-title">
   <header><h2 id="preview-title"></h2><form method="dialog"><button type="submit" autofocus>Закрити</button></form></header>
@@ -197,7 +197,7 @@ const one=q=>document.querySelector(q);
 const lang=one('#lang');
 const lines=[
  ['#brand','Portfolio'],['nav a[href="#interactive"]','Web & bots'],['nav a[href="#excel"]','Spreadsheets'],['.hero p',"I build websites and Telegram bots for small businesses. I also like working with spreadsheets, especially when a few numbers can tell you why sales went up."],
- ['#interactive-title','Websites & bots'],['#excel-title','Spreadsheets & automation'],['footer','All six projects are demos. If you booked a haircut with Mark, you’re off the hook.'],['dialog button','Close']
+ ['#interactive-title','Websites & bots'],['#excel-title','Spreadsheets & automation'],['footer','Vladyslav · Websites, bots and spreadsheets'],['dialog button','Close']
 ].map(([q,en])=>[one(q),en,one(q).textContent]);
 const cards=[
   ["Yasno · Cleaning service", "What would it cost to clean a 65 m² flat? Add the windows and the oven to see how much extra you’d pay."],
@@ -209,7 +209,7 @@ const cards=[
 ];
 document.querySelectorAll('.card').forEach((el,i)=>{
  const [title,desc]=cards[i],action=el.querySelector('.open'),zoom=el.querySelector('.zoom'),img=el.querySelector('img');
- for(const [elem,translation] of [[el.querySelector('h3'),title],[el.querySelector('p'),desc],[action.firstChild,action.hasAttribute('download')?'Download Excel ':'Open demo ']])lines.push([elem,translation,elem.textContent]);
+ for(const [elem,translation] of [[el.querySelector('h3'),title],[el.querySelector('p'),desc],[action.firstChild,['Get a quote ', 'Open chat ', 'Browse coffee ', 'Download Excel ', 'Download Excel ', 'View leads '][i]]])lines.push([elem,translation,elem.textContent]);
  for(const [elem,attr,translation] of [[zoom,'aria-label','Enlarge '+title],[action,'aria-label',(action.hasAttribute('download')?'Download ':'Open ')+title],[img,'alt',title]]){
    lines.push([elem,translation,elem.getAttribute(attr),attr]);
  }
