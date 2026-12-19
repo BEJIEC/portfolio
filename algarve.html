@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Casa Sol · Algarve</title>
+<style>
+@font-face{font-family:Manrope;src:url(cleaning-manrope.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#382d22;color:#fffaf0;font:500 16px Manrope,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,#231b13c9,#24170885 44%,transparent 85%),linear-gradient(#251a105e,transparent 32%,#281a0c55),url(cleaning-living-room.jpg) center/cover}
+header,main{width:min(88%,1340px);margin:auto;display:flex;align-items:center;justify-content:space-between}
+header{height:100px;border-bottom:1px solid #ffffff59}
+.logo{display:flex;align-items:center;gap:12px;font:32px Georgia,serif;letter-spacing:-1.5px}
+svg{width:43px;stroke:#ffd281;stroke-width:2;fill:none;stroke-linecap:round}
+button,select,input{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+nav{display:flex;padding:4px;background:#30291faa;border-radius:30px}
+nav button{font-size:13px;padding:7px 14px;border-radius:30px;font-weight:700}
+[aria-pressed=true]{background:#fffaf0;color:#382d22}
+main{min-height:calc(100svh - 100px);gap:4%;padding:40px 0 6vh}
+section{flex:1}
+small{display:flex;align-items:center;gap:14px;font-size:12px;font-weight:800;letter-spacing:2.6px;text-transform:uppercase}
+small:before{content:'';width:40px;height:2px;background:#ffd281}
+h1,h2{font:normal clamp(56px,6.45vw,103px)/1 Georgia,serif;letter-spacing:-.055em;margin:24px 0}
+em{color:#ffda91}
+p{font-size:18px;line-height:1.55;margin:0;max-width:390px}
+form{width:clamp(415px,36vw,502px);background:#fffcf5;color:#302e24;border-radius:26px;padding:clamp(26px,2.6vw,40px);box-shadow:0 16px 60px #231b1329;display:grid;gap:17px}
+h2{font-size:36px;margin:0 0 5px;letter-spacing:-.04em}
+label,legend,.caption{display:block;font-weight:800;font-size:13px;margin:0 0 7px;padding:0}
+fieldset{margin:0;padding:0;border:none;min-width:0}
+.row,.types{display:flex;gap:10px}
+.row>div{flex:1;min-width:0}
+.types{gap:6px}
+.types label{flex:1;position:relative;margin:0}
+.types label:last-child{flex:1.65}
+.types input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%}
+.types span,select,input[type=date]{background:#fffefa;border:1px solid #dcd8cb;border-radius:10px;display:block;width:100%;min-width:0;height:45px;padding:0 10px;font-size:14px;font-weight:650}
+.types span{display:grid;place-items:center;padding:0}
+.types input:checked+span{background:#ffe7b3;border-color:#c98b26}
+.types input:focus-visible+span{outline:2px solid #996012}
+.preview{padding:15px 17px;background:#f4f0e5;border-radius:13px;font-size:14px;line-height:1.5}
+output{display:block;min-height:4.5em;user-select:text}
+#copy{background:#ffca65;border-radius:12px;display:flex;gap:11px;justify-content:center;align-items:center;font-weight:800;padding:16px}
+#copy:hover{background:#ffc047}
+#copy svg{width:20px;stroke:currentColor}
+#err{color:#982f10;font-size:13px}
+#err:empty{display:none}
+@media(max-width:850px){
+body{background:#f6f0e4}
+body:before{position:absolute;height:435px;background:linear-gradient(90deg,#201508cc,#27180475 80%,#27180448),url(cleaning-living-room.jpg) center/cover}
+header,main{width:min(92%,530px)}
+header{height:70px}
+.logo{font-size:26px;gap:8px}.logo svg{width:34px}
+main{display:block;padding:30px 0 20px}
+section{padding:0 5px 28px}
+small{font-size:10px}
+h1{font-size:clamp(39px,11.7vw,60px);margin:13px 0}
+p{font-size:14px;max-width:330px}
+form{width:100%;padding:21px 5%;gap:13px;border-radius:20px}
+h2{font-size:29px;margin:0}
+.types span,select,input[type=date]{font-size:13px;padding:0 4px;height:41px}
+.preview{font-size:13px;padding:12px}
+#copy{padding:13px}
+}
+</style>
+<header>
+<div class="logo"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 28h42M8 34h32M13 28a11 11 0 0 1 22 0M24 3v8M12 6l4 7M3 15l7 4M36 6l-4 7M45 15l-7 4"/></svg>Casa Sol</div>
+<nav aria-label="Idioma / Language"><button lang="pt" id="pt">PT</button><button lang="en" id="en">EN</button></nav>
+</header>
+<main>
+<section><small data-t="0"></small><h1><span data-t="1"></span><br><em data-t="2"></em></h1><p data-t="3"></p></section>
+<form novalidate>
+<h2 data-t="4"></h2>
+<fieldset><legend data-t="5"></legend><div class="types"></div></fieldset>
+<div><label for="service" data-t="6"></label><select id="service"><option data-t="7"></option><option data-t="8"></option><option data-t="9"></option></select></div>
+<div class="row"><div><label for="city" data-t="10"></label><select id="city"><option>Albufeira</option><option>Quarteira</option><option>Vilamoura</option></select></div>
+<div><label for="day" data-t="11"></label><input type="date" id="day" required aria-describedby="err"></div></div>
+<div id="err" role="alert"></div>
+<div class="preview"><span class="caption" data-t="12"></span><output></output></div>
+<button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3h9a2 2 0 0 1 2 2"/></svg><span aria-live="polite" data-t="13"></span></button>
+</form>
+</main>
+<script>
+const words=[
+['Limpezas no Algarve','Casa pronta,','hóspedes felizes.','Limpamos o seu apartamento ou moradia entre a saída de uns hóspedes e a chegada dos próximos.','Pedir orçamento','Tipo de imóvel','Tipo de limpeza','Após a saída dos hóspedes','Regular','Profunda','Localidade','Data','Mensagem para WhatsApp','Copiar mensagem','Moradia','Escolha uma data válida a partir de hoje.','Mensagem copiada','Selecione e copie o texto acima.'],
+['Cleaning in the Algarve','A fresh home,','happy guests.','We clean your flat or villa between check-out and the next arrival.','Request a quote','Property type','Cleaning service','After guest check-out','Regular','Deep','Town','Date','WhatsApp message','Copy message','Villa','Choose today or a future date.','Message copied','Select and copy the message above.']
+]
+const $=s=>document.querySelector(s),form=$('form'),day=$('#day'),city=$('#city'),service=$('#service'),out=$('output'),err=$('#err'),caption=$('#copy span')
+let lang=0
+$('.types').innerHTML=['T0','T1','T2','T3','Moradia'].map((v,i)=>`<label><input type="radio" name="home" value="${i}" ${i===2?'checked':''}><span ${i===4?'data-t="14"':''}>${v}</span></label>`).join('')
+const localDate=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Lisbon'}).format(new Date())
+const tomorrow=new Date(localDate()+'T12:00:00Z')
+tomorrow.setUTCDate(tomorrow.getUTCDate()+1)
+day.valueAsDate=tomorrow
+function update(){
+ day.min=localDate()
+ caption.textContent=words[lang][13]
+ err.textContent=''
+ if(!day.validity.valid){
+  out.value=''
+  err.textContent=words[lang][15]
+  return false
+ }
+ const date=day.valueAsDate.toLocaleDateString(document.documentElement.lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})
+ const i=+form.elements.home.value
+ const home=lang?['a studio (T0)','a one-bedroom flat (T1)','a two-bedroom flat (T2)','a three-bedroom flat (T3)','a villa'][i]:i===4?'uma moradia':'um T'+i
+ const job=lang?['cleaning after guest check-out','regular cleaning','deep cleaning'][service.selectedIndex]:['limpeza após a saída dos hóspedes','limpeza regular','limpeza profunda'][service.selectedIndex]
+ out.value=lang?`Hello! Could you give me a quote for ${job} at ${home} in ${city.value} on ${date}? Are you available that day?`:`Olá! Gostaria de pedir um orçamento para a ${job} de ${home} em ${city.value}, no dia ${date}. Têm disponibilidade?`
+ return true
+}
+function translate(n){
+ lang=n
+ document.documentElement.lang=n?'en-GB':'pt-PT'
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=words[n][el.dataset.t])
+ document.querySelectorAll('nav button').forEach((el,i)=>el.setAttribute('aria-pressed',i===n))
+ update()
+}
+$('#pt').onclick=()=>translate(0)
+$('#en').onclick=()=>translate(1)
+form.oninput=form.onchange=update
+form.onsubmit=async e=>{
+ e.preventDefault()
+ if(!update()){day.focus();return}
+ const message=out.value
+ try{
+  await navigator.clipboard.writeText(message)
+  if(out.value===message)caption.textContent=words[lang][16]
+ }catch{
+  window.getSelection().setBaseAndExtent(out.firstChild,0,out.firstChild,message.length)
+  err.textContent=words[lang][17]
+ }
+}
+translate(0)
+</script>
+</html>
