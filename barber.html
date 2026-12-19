@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ЗРІЗ — запис до барбершопу</title>
+  <link rel="stylesheet" href="barber-style.css">
+  <script src="barber-demo.js" defer></script>
+</head>
+<body><div style="background:#262626;color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;font:500 13px/1.35 system-ui,sans-serif"><a id="vk-home" style="color:white;text-decoration:none;padding:3px 0" href="index.html">← До портфоліо</a><span id="vk-label" style="opacity:.8">Демо</span></div><script>if(new URLSearchParams(location.search).get("lang")==="en"){const home=document.getElementById("vk-home");home.href+="?lang=en";home.textContent="← Portfolio";document.getElementById("vk-label").textContent="Demo · UA"}</script>
+  <header class="shell topbar">
+    <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>ЗРІЗ<span class="brand-dot">.</span><small>БАРБЕРШОП</small></span></div>
+    <div class="top-actions"><span class="status"><i></i> Інтерактивне демо</span><button class="quiet" id="reset" type="button"><span aria-hidden="true">↻</span> Почати заново</button></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow"><span></span> ОНЛАЙН-ЗАПИС</p>
+        <h1 id="title">Твій час.<br><em>Твій майстер.</em></h1>
+      </div>
+      <p>Обери послугу, майстра й час.<br>Запис підтвердиться одразу в чаті.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="panel chat" aria-labelledby="chat-title">
+        <header class="panel-head">
+          <div class="avatar bot-avatar" aria-hidden="true">З<span>.</span></div>
+          <div><h2 id="chat-title">ЗРІЗ · Запис</h2><p>Бот барбершопу</p></div>
+          <button class="quiet chat-link" id="my-booking" type="button">Мій запис <span aria-hidden="true">↗</span></button>
+        </header>
+        <ol class="messages" id="messages" aria-label="Розмова з ботом" aria-live="polite"></ol>
+        <div class="chat-actions" id="chat-actions" aria-label="Дії в чаті"></div>
+      </section>
+
+      <section class="panel schedule" aria-labelledby="schedule-title">
+        <header class="schedule-head">
+          <div><p class="eyebrow">РОЗКЛАД</p><h2 id="schedule-title">Вибери час</h2></div>
+          <span class="zone">Київ · EET</span>
+        </header>
+        <div class="calendar">
+          <div class="calendar-head">
+            <strong id="calendar-range">Грудень 2026</strong>
+            <div class="calendar-nav"><button id="prev-week" type="button" aria-label="Попередній тиждень">‹</button><button id="next-week" type="button" aria-label="Наступний тиждень">›</button></div>
+          </div>
+          <div class="week" id="week" aria-label="Дні тижня"></div>
+        </div>
+        <div class="slots-area">
+          <div class="slots-head"><strong id="date-label"></strong><span><i></i> Вільний час</span></div>
+          <div class="slots" id="slots" aria-label="Час запису"></div>
+          <p class="slot-hint" id="slot-hint"></p>
+        </div>
+        <div class="summary" aria-live="polite">
+          <span class="summary-icon" aria-hidden="true">✂</span>
+          <div><strong id="summary-title"></strong><small id="summary-detail"></small></div>
+          <strong id="summary-price"></strong>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="shell footer"><span>ЗРІЗ<span class="brand-dot">.</span> <span class="divider"></span> Сценарій запису до барбершопу</span><span>Демонстраційні дані</span></footer>
+</body>
+</html>

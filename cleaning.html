@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Професійне прибирання квартир. Оберіть площу, частоту та додаткові послуги, щоб отримати кошторис.">
+  <meta name="theme-color" content="#eaf1ff">
+  <title>Ясно — прибирання квартир</title>
+  <link rel="stylesheet" href="cleaning-site.css">
+  <script src="cleaning-quote.js" defer></script>
+</head>
+<body><div style="background:#262626;color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;font:500 13px/1.35 system-ui,sans-serif"><a id="vk-home" style="color:white;text-decoration:none;padding:3px 0" href="index.html">← До портфоліо</a><span id="vk-label" style="opacity:.8">Демо</span></div><script>if(new URLSearchParams(location.search).get("lang")==="en"){const home=document.getElementById("vk-home");home.href+="?lang=en";home.textContent="← Portfolio";document.getElementById("vk-label").textContent="Demo · UA"}</script>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1.5c1.4 8.8 5.7 13.1 14.5 14.5-8.8 1.4-13.1 5.7-14.5 14.5C14.6 21.7 10.3 17.4 1.5 16 10.3 14.6 14.6 10.3 16 1.5Z"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5.5-5.5L18.5 12l-5.5 5.5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="oven" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h.01M12 7h.01M16 7h.01M4 10h16"/><rect x="8" y="13" width="8" height="4" rx="1"/></symbol>
+    <symbol id="fridge" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2"/><path d="M6 10h12M9.5 6v1M9.5 13v2"/></symbol>
+    <symbol id="window" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1.5"/><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="bath" viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Zm2 0V5a2 2 0 0 1 4 0v1M7 19l-1 2m11-2 1 2"/></symbol>
+    <symbol id="room" viewBox="0 0 24 24"><path d="M6 13V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v5M4 17a2 2 0 0 1-1-1.7v-2.1a1.5 1.5 0 0 1 3 0V15h12v-1.8a1.5 1.5 0 0 1 3 0v2.1a2 2 0 0 1-2 2H5l-1-.3ZM6 17.2v2.5m12-2.5v2.5"/></symbol>
+    <symbol id="kitchen" viewBox="0 0 24 24"><path d="M3 11h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2Zm3-4h12M12 7V4m-5 17h10"/></symbol>
+  </svg>
+  <header class="header" id="top">
+    <div class="wrap header-content">
+      <a class="logo" href="#top" aria-label="Ясно, на початок">
+        <span class="logo-mark"><svg><use href="#spark"/></svg></span><span>ясно<span class="logo-period">.</span></span>
+      </a>
+      <nav aria-label="Основна навігація">
+        <a href="#inside">Що входить</a>
+        <a href="#quote">Вартість</a>
+        <a href="#faq">Запитання</a>
+      </nav>
+      <a class="nav-action" href="#quote">Розрахувати <svg class="icon"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="main-title">
+      <div class="wrap hero-grid">
+        <div class="intro">
+          <p class="eyebrow"><span></span> Професійне прибирання квартир</p>
+          <h1 id="main-title">Чистий дім.<br><span>Вільний день.</span></h1>
+          <p class="lede">Від кухні до ванної — подбаємо про чистоту. Оберіть потрібні послуги й одразу побачите вартість.</p>
+          <figure class="interior">
+            <img src="cleaning-living-room.jpg" alt="Світла охайна вітальня з диваном і великим вікном" width="1500" height="844" fetchpriority="high">
+            <svg class="photo-spark" viewBox="0 0 32 32" aria-hidden="true"><use href="#spark"/></svg>
+          </figure>
+        </div>
+        <section class="calculator" id="quote" aria-labelledby="quote-title">
+          <div class="calc-head">
+            <div><h2 id="quote-title">Розрахуйте вартість</h2><p>Кошторис оновлюється під час вибору</p></div>
+            <span class="calc-emblem" aria-hidden="true"><svg><use href="#spark"/></svg></span>
+          </div>
+          <form id="quote-form">
+            <div class="area">
+              <label for="area-slider">Площа квартири</label>
+              <output id="area-value" for="area-slider">55 м²</output>
+              <input id="area-slider" type="range" min="20" max="160" value="55" step="1" aria-valuetext="55 квадратних метрів">
+              <div class="ticks" aria-hidden="true"><span>20 м²</span><span>160 м²</span></div>
+            </div>
+            <fieldset>
+              <legend>Частота візитів</legend>
+              <div class="modes">
+                <label><input type="radio" name="frequency" value="once" checked><span>Разово</span></label>
+                <label><input type="radio" name="frequency" value="regular"><span>Раз на два тижні <b>−12%</b></span></label>
+              </div>
+            </fieldset>
+            <fieldset class="extras-field">
+              <legend>Додаткові послуги</legend>
+              <div class="extras">
+                <label class="extra"><input type="checkbox" name="extra" value="oven"><span class="extra-content"><svg class="icon"><use href="#oven"/></svg><span><strong>Духовка</strong><small data-price="oven">+350 ₴</small></span><span class="box" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></span></span></label>
+                <label class="extra"><input type="checkbox" name="extra" value="fridge"><span class="extra-content"><svg class="icon"><use href="#fridge"/></svg><span><strong>Холодильник</strong><small data-price="fridge">+380 ₴</small></span><span class="box" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></span></span></label>
+                <label class="extra"><input type="checkbox" name="extra" value="windows"><span class="extra-content"><svg class="icon"><use href="#window"/></svg><span><strong>Вікна до 3 шт.</strong><small data-price="windows">+550 ₴</small></span><span class="box" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></span></span></label>
+                <label class="extra"><input type="checkbox" name="extra" value="bath"><span class="extra-content"><svg class="icon"><use href="#bath"/></svg><span><strong>Додатковий санвузол</strong><small data-price="bath">+450 ₴</small></span><span class="box" aria-hidden="true"><svg class="icon"><use href="#check"/></svg></span></span></label>
+              </div>
+            </fieldset>
+            <div class="total-panel">
+              <div class="total-line">
+                <div><p>За один візит</p><span id="discount-label" hidden></span></div>
+                <output id="total-value" for="area-slider">1 760 ₴</output>
+              </div>
+              <details class="breakdown"><summary>Деталі розрахунку</summary><dl id="cost-rows"></dl></details>
+              <button type="button" id="copy-quote" class="copy-button"><svg class="icon"><use href="#copy"/></svg> Скопіювати кошторис <svg class="icon button-arrow"><use href="#arrow"/></svg></button>
+              <p id="copy-note" class="copy-note" role="status"></p>
+              <textarea id="manual-copy" readonly hidden aria-label="Текст кошторису"></textarea>
+            </div>
+            <noscript><p>Увімкніть JavaScript для розрахунку й копіювання кошторису.</p></noscript>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section class="included wrap" id="inside" aria-labelledby="inside-title">
+      <div class="section-heading"><p class="eyebrow"><span></span> Базове прибирання</p><h2 id="inside-title">Що входить у візит</h2></div>
+      <div class="room-grid">
+        <article><span class="room-icon"><svg class="icon"><use href="#room"/></svg></span><h3>Кімнати</h3><p>Пил із доступних поверхонь, пилосос, вологе миття підлоги та дзеркала.</p></article>
+        <article><span class="room-icon"><svg class="icon"><use href="#kitchen"/></svg></span><h3>Кухня</h3><p>Стільниця, мийка, варильна поверхня та зовнішні фасади.</p></article>
+        <article><span class="room-icon"><svg class="icon"><use href="#bath"/></svg></span><h3>Санвузол</h3><p>Один санвузол, зокрема сантехніка, душ або ванна, дзеркало та підлога.</p></article>
+      </div>
+    </section>
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <div><p class="eyebrow"><span></span> Перед замовленням</p><h2 id="faq-title">Поширені запитання</h2></div>
+        <div class="questions">
+          <details><summary>Що враховано у вартості?</summary><p>Базове прибирання коштує 32 ₴ за м², мінімум 1&nbsp;200 ₴ за візит. Додаткові послуги додаються окремо.</p></details>
+          <details><summary>Як діє знижка на регулярні візити?</summary><p>Візит раз на два тижні дає знижку 12% на базове прибирання. Ціни додаткових послуг однакові для обох форматів.</p></details>
+          <details><summary>Чи оформлює сайт замовлення?</summary><p>Це портфолійне демо. Можна розрахувати та скопіювати кошторис без реєстрації або надсилання даних.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><a class="logo" href="#top" aria-label="Ясно, на початок"><span class="logo-mark"><svg><use href="#spark"/></svg></span><span>ясно<span class="logo-period">.</span></span></a><p>Демо вигаданого сервісу прибирання</p><a class="footer-link" href="#quote">До калькулятора <svg class="icon"><use href="#arrow"/></svg></a></footer>
+</body>
+</html>

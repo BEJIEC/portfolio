@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вхідні заявки — демо</title>
+<link rel="stylesheet" href="leads-style.css">
+<div style="background:#262626;color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;font:500 13px/1.35 system-ui,sans-serif"><a id="vk-home" style="color:white;text-decoration:none;padding:3px 0" href="index.html">← До портфоліо</a><span id="vk-label" style="opacity:.8">Демо</span></div><script>if(new URLSearchParams(location.search).get("lang")==="en"){const home=document.getElementById("vk-home");home.href+="?lang=en";home.textContent="← Portfolio";document.getElementById("vk-label").textContent="Demo · UA"}</script><header class="mast"><div class="container mast-inner"><span class="brand"><span class="brand-mark" aria-hidden="true">↘</span> Вхідні заявки</span><span class="local">Приклад роботи із заявками</span></div></header>
+<main class="container">
+  <section class="intro"><div><h1>Заявки з сайту</h1><p>Наступні контакти, прострочені дії та повторні заявки.</p></div><label class="date-label" for="report-date">Перевірити стан на<input id="report-date" type="date" value="2026-12-19" required></label></section>
+  <section class="metrics" id="stats" aria-label="Підсумки"></section>
+  <div class="workspace">
+    <section class="ledger" aria-labelledby="ledger-title">
+      <div class="ledger-head"><h2 id="ledger-title">Журнал заявок</h2><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Назва або email" aria-label="Знайти за назвою або email"></label></div>
+      <div class="filters" id="filters" aria-label="Фільтр заявок"><button type="button" data-filter="all" aria-pressed="true">Усі</button><button type="button" data-filter="overdue" aria-pressed="false">Прострочені</button><button type="button" data-filter="duplicate" aria-pressed="false">Дублікати</button></div>
+      <div class="table-wrap"><table><thead><tr><th scope="col">Заявка</th><th scope="col">Статус</th><th scope="col">Наступний контакт</th><th scope="col">Перевірка</th></tr></thead><tbody id="rows"></tbody></table></div>
+      <p id="result-count" class="count" aria-live="polite"></p>
+    </section>
+    <aside class="queue" aria-labelledby="queue-title"><h2 id="queue-title">Потребує уваги</h2><p class="queue-note">Спершу прострочені контакти</p><div id="attention"></div><p class="rule-note">Дублікати позначаються за однаковим email. Кожна заявка зберігається окремо.</p></aside>
+  </div>
+</main>
+<dialog id="edit" aria-labelledby="edit-title">
+  <form id="edit-form"><div class="dialog-head"><h2 id="edit-title"></h2><button aria-label="Закрити" id="close" type="button">×</button></div><p id="edit-meta"></p><p id="edit-note"></p><label>Статус<select id="edit-status"></select></label><label>Дата наступного контакту<input id="edit-date" type="date"></label><button class="save" type="submit">Зберегти в демо</button></form>
+</dialog>
+<script src="leads-rules.js" defer></script><script src="leads-data.js" defer></script><script src="leads-demo.js" defer></script>
+</html>

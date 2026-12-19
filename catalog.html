@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f0e4">
+<meta name="description" content="Каталог зернової кави ЖАР. Знайдіть каву під свій спосіб заварювання та зберіть кошик.">
+<title>ЖАР — кавова обсмажка</title>
+<link rel="stylesheet" href="catalog-store.css">
+<script src="catalog-store.js" defer></script>
+</head>
+<body><div style="background:#262626;color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;font:500 13px/1.35 system-ui,sans-serif"><a id="vk-home" style="color:white;text-decoration:none;padding:3px 0" href="index.html">← До портфоліо</a><span id="vk-label" style="opacity:.8">Демо</span></div><script>if(new URLSearchParams(location.search).get("lang")==="en"){const home=document.getElementById("vk-home");home.href+="?lang=en";home.textContent="← Portfolio";document.getElementById("vk-label").textContent="Demo · UA"}</script>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c.7 4 4.9 6.3 6.3 9.1 2.5 4.7-.6 10.2-6.3 10.2-4.1 0-7-2.9-7-6.8 0-3.3 2.1-5.4 4-7 .1 2.2 1 3.9 2.4 4.4.9-2.9 1.4-6.4.6-9.9Z" fill="currentColor"/></symbol>
+  <symbol id="bag" viewBox="0 0 24 24"><path d="M5 8h14l1.5 12H3.5L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4.6 4.6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 16v4h14v-4"/></symbol>
+</svg>
+<header id="top">
+  <div class="shell bar">
+    <a class="brand" href="#top" aria-label="ЖАР, на початок"><svg class="icon flame"><use href="#flame"/></svg>ЖАР<span>.</span></a>
+    <nav aria-label="Навігація"><a href="#catalog">Каталог</a><a href="#about">Про обсмажку</a></nav>
+    <button class="basket" id="open-cart" type="button"><svg class="icon"><use href="#bag"/></svg> Кошик <span id="basket-count">0</span></button>
+  </div>
+</header>
+<main class="shell">
+  <section class="hero" aria-labelledby="main-heading">
+    <div class="hero-copy">
+      <p class="overline">Спешелті кава у зернах</p>
+      <h1 id="main-heading">Кава з<br>характером<span>.</span></h1>
+      <p class="lead">Від шоколадного еспресо до ягідного фільтра. Знайдіть зерно для своєї чашки.</p>
+      <a class="hero-button" href="#catalog">Обрати каву <svg class="icon"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg class="art-rings" viewBox="0 0 520 330" preserveAspectRatio="xMidYMid slice"><circle cx="284" cy="180" r="120"/><circle cx="284" cy="180" r="150"/><circle cx="284" cy="180" r="180"/><circle cx="284" cy="180" r="210"/><path d="M55 75h22M66 64v22M446 273h26m-13-13v26"/></svg>
+      <img src="catalog-ethiopia.svg" width="280" height="330" alt="" class="bag-back">
+      <img src="catalog-brazil.svg" width="280" height="330" alt="" class="bag-front">
+    </div>
+  </section>
+  <section class="catalog" id="catalog" aria-labelledby="catalog-heading">
+    <div class="catalog-heading"><h2 id="catalog-heading">Каталог зерна</h2><label class="search"><svg class="icon"><use href="#search-icon"/></svg><input type="search" id="search" placeholder="Знайти каву" aria-label="Знайти каву"></label></div>
+    <div class="catalog-controls"><div class="filters" role="group" aria-label="Спосіб заварювання">
+      <button type="button" data-filter="all" aria-pressed="true">Усе зерно</button>
+      <button type="button" data-filter="espresso" aria-pressed="false">Еспресо</button>
+      <button type="button" data-filter="filter" aria-pressed="false">Фільтр</button>
+      <button type="button" data-filter="decaf" aria-pressed="false">Без кофеїну</button>
+    </div><p id="result-count" role="status"></p></div>
+    <div class="products" id="products"></div>
+    <div class="empty" id="no-results" hidden><h3>Збігів немає</h3><p>Змініть запит або оберіть усі сорти.</p><button type="button" id="clear-filters">Очистити пошук</button></div>
+    <noscript><p>Увімкніть JavaScript, щоб переглянути каталог і відкрити кошик.</p></noscript>
+  </section>
+  <section class="about" id="about"><h2>Про обсмажку</h2><p>Для еспресо — профілі з виразною солодкістю й щільним тілом. Для фільтра — світліша обсмажка, що розкриває фруктові та квіткові ноти. У каталозі всі пачки по 250 г.</p></section>
+</main>
+<footer class="shell footer"><a class="brand" href="#top"><svg class="icon flame"><use href="#flame"/></svg>ЖАР<span>.</span></a><p>Демо магазину вигаданої кавової обсмажки</p><a href="#catalog">До каталогу <svg class="icon"><use href="#arrow"/></svg></a></footer>
+<dialog id="cart" aria-labelledby="cart-heading">
+  <div class="cart-head"><h2 id="cart-heading">Ваш кошик</h2><button id="close-cart" class="round" type="button" aria-label="Закрити кошик"><svg class="icon"><use href="#close"/></svg></button></div>
+  <p id="empty-cart" class="empty-cart">Кошик порожній. Додайте зерно з каталогу.</p>
+  <div id="cart-rows"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Разом</span><output id="cart-total">0 ₴</output></div>
+    <button type="button" id="copy-order">Скопіювати замовлення</button>
+    <button type="button" id="download-order" class="secondary"><svg class="icon"><use href="#download"/></svg> Завантажити .txt</button>
+    <p id="cart-feedback" role="status"></p>
+    <textarea id="manual-order" readonly hidden aria-label="Текст замовлення"></textarea>
+  </div>
+</dialog>
+<p id="basket-message" class="sr-only" role="status"></p>
+</body>
+</html>
