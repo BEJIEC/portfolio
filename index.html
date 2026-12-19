@@ -197,6 +197,13 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
   </section>
   <section class="section" id="reels" aria-labelledby="reel-title">
     <div class="section-head"><h2 id="reel-title">Відеомонтаж · Reels</h2></div>
+    <div class="film" id="coast" style="margin-bottom:24px">
+      <video controls playsinline loop preload="none" poster="coast.jpg" src="coast.mp4" aria-labelledby="coast-name"></video>
+      <div><small id="coast-tag">Аерозйомка · 15 секунд · 9:16</small>
+      <h3 id="coast-name">Гори чи море?</h3>
+      <p id="coast-story">Спершу камера летить уздовж хребта, а за мить під нею вже розбиваються хвилі. Зібрав цей маршрут із трьох зйомок з Pexels.</p>
+      <a id="coast-link" href="coast.mp4">Відкрити відео ↗</a></div>
+    </div>
     <div class="film">
       <video controls playsinline loop preload="none" poster="find-me.jpg" src="find-me.mp4" aria-labelledby="film-name"></video>
       <div><small id="film-tag">3D · 15 секунд · 9:16</small>
@@ -236,6 +243,7 @@ preview.addEventListener("click", (event) => {
 const one=q=>document.querySelector(q);
 const lang=one('#lang');
 const lines=[
+ ['#coast-name','Mountains or sea?'],['#coast-tag','Aerial edit · 15 seconds · 9:16'],['#coast-story','The camera follows a ridge, then suddenly there are waves breaking below. I cut this flight together from three aerial clips on Pexels.'],['#coast-link','Open video ↗'],
  ['#reel-title','Video editing · Reels'],['#film-name','Find me in 3 seconds'],['#film-tag','3D · 15 seconds · 9:16'],['#film-story','Only one of the hundred ducks wears sunglasses. I gave viewers three seconds to spot it and a second chance after the rewind. Turn the sound on to hear the duck quack on beat.'],['#film-link','Open video ↗'],
  ['#brand','Portfolio'],['nav a[href="#interactive"]','Web & bots'],['nav a[href="#excel"]','Spreadsheets'],['.hero p',"I build websites and Telegram bots for small businesses. I also like working with spreadsheets, especially when a few numbers can tell you why sales went up."],
  ['#interactive-title','Websites & bots'],['#excel-title','Spreadsheets & automation'],['#app-title','Search & discovery'],['footer','Vladyslav · Websites, bots and spreadsheets'],['dialog button','Close']
