@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#201b34">
+<meta name="description" content="Місто — афіша Києва. Обирай події та збирай власний список планів.">
+<title>Місто — афіша Києва</title>
+<style>
+@font-face{font-family:Manrope;src:url('cleaning-manrope.ttf') format('truetype');font-weight:400 800;font-display:swap}
+@font-face{font-family:Unbounded;src:url('catalog-unbounded.ttf') format('truetype');font-weight:400 900;font-display:swap}
+:root{color-scheme:dark;--night:#201b34;--cream:#f9f5e9;--lime:#e0ff69;--violet:#9683fa;--ink:#211c32;--muted:#5e586e;--line:#ddd6e6;--display:Unbounded,Manrope,system-ui,sans-serif;font-family:Manrope,Arial,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-width:280px;background:var(--night);color:var(--cream);font-weight:650}
+h1,h2,h3,p{margin:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #7970de;outline-offset:3px}
+.site-header a:focus-visible,.hero-copy a:focus-visible{outline-color:var(--lime)}
+.icons,.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.icon{width:21px;height:21px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1200px,calc(100% - 92px));margin-inline:auto}
+.site-header{display:flex;justify-content:space-between;align-items:center;gap:18px;min-height:69px;border-bottom:1px solid #ffffff22}
+.brand{display:inline-flex;align-items:center;gap:9px;font:780 23px/1 var(--display);letter-spacing:-.04em}
+.brand-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:9px;background:var(--lime);color:#211936;transform:rotate(-6deg)}
+.brand-mark .icon{width:20px;height:20px}
+.header-link{display:flex;align-items:center;gap:6px;color:#ece7ff;font-size:13px}
+.header-link:hover{color:var(--lime)}
+.header-link .icon{width:16px;height:16px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(345px,.85fr);align-items:center;gap:30px;min-height:calc(100svh - 70px);padding:20px 0 30px}
+.hero-copy{padding:14px 0 15px}
+.kicker{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;color:#e8e0ff;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 12px #dbff6980}
+.hero-copy h1{font:750 clamp(53px,6.95vw,105px)/1.03 var(--display);letter-spacing:-.054em;max-width:780px}
+.hero-copy h1 span{color:var(--lime)}
+.hero-description{max-width:410px;margin:21px 0 21px;color:#e0d8f0;font-size:clamp(16px,1.65vw,20px);line-height:1.48}
+.main-cta{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;min-height:49px;padding:10px 14px 10px 17px;border-radius:10px;background:var(--lime);color:#241b34;font-size:14px;font-weight:800}
+.main-cta:hover{background:#edffaa}
+.qr-callout{margin-top:28px;display:flex;align-items:center;gap:13px;width:max-content;max-width:100%;color:#fff8ef}
+.qr-callout img{width:78px;height:78px;padding:4px;display:block;background:#fff;border-radius:11px}
+.qr-callout strong,.qr-callout small{display:block}
+.qr-callout strong{font-size:13px;font-weight:800}
+.qr-callout small{margin-top:3px;color:#cfc4e7;font-size:12px}
+.qr-callout:hover strong{text-decoration:underline;text-underline-offset:3px}
+.phone-stage{position:relative;display:grid;place-items:center;isolation:isolate}
+.stage-art{position:absolute;inset:50% auto auto 50%;width:min(515px,111%);transform:translate(-50%,-50%);z-index:-1;pointer-events:none;overflow:visible}
+.phone{position:relative;width:min(100%,352px);height:clamp(570px,calc(100svh - 113px),674px);padding:9px;border:1px solid #7c7492;border-radius:43px;background:linear-gradient(134deg,#665d75,#272033 26%,#14101c 77%,#60556e);box-shadow:0 28px 67px #100c1f99,0 0 0 1px #14111e;outline:none}
+.phone::before,.phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:#736b82;z-index:-1}
+.phone::before{height:42px;left:-3px;top:118px;box-shadow:0 52px 0 #736b82}
+.phone::after{height:59px;right:-3px;top:162px}
+.phone-screen{color-scheme:light;display:grid;grid-template-rows:32px minmax(0,1fr) 61px;height:100%;overflow:hidden;border-radius:34px;background:var(--cream);color:var(--ink)}
+.statusbar{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:4px 17px 0;color:#242035;font-size:11px;font-weight:800;font-variant-numeric:tabular-nums}
+.island{width:76px;height:21px;justify-self:center;border-radius:20px;background:#201927;position:relative}
+.island::after{content:"";position:absolute;right:8px;top:6px;width:8px;height:8px;border:1px solid #443e58;border-radius:100%;background:#302644}
+.status-icons{width:38px;height:14px;justify-self:end}
+.app-view{overflow:auto;overscroll-behavior:contain;scrollbar-width:none}
+.app-view::-webkit-scrollbar{display:none}
+.app-layout{padding:10px 13px 13px}
+.app-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;margin:6px 0 10px}
+.app-heading h2{font:760 24px/1.2 var(--display);letter-spacing:-.045em}
+.app-heading p,.section-top p{color:var(--muted);font-size:11px;font-weight:750}
+.location{display:flex;align-items:center;gap:4px;white-space:nowrap;font-weight:750;font-size:11px;background:#ebe4f8;padding:4px 6px;border-radius:6px}
+.location .icon{width:13px;height:13px}
+.filters{display:flex;gap:4px;margin:0 0 10px}
+.filters button{border:1px solid #ddd4e8;background:transparent;border-radius:99px;min-height:29px;padding:4px 7px;font-size:10px;line-height:1.15;font-weight:750;white-space:nowrap}
+.filters button:hover,.filters button[aria-pressed=true]{background:#28213b;color:#fff9ec;border-color:#28213b}
+.event-list{display:grid;gap:9px}
+.event-card{position:relative;border:1px solid #e0d8ec;border-radius:12px;overflow:hidden;background:#fffcf4}
+.event-open{display:block;width:100%;border:0;padding:0;background:none;text-align:left;color:inherit}
+.event-open:focus-visible{outline-offset:-3px}
+.poster{display:block;width:100%;height:auto;aspect-ratio:2.72}
+.event-info{display:grid;gap:1px;padding:7px 8px 8px}
+.event-info strong{font-size:13px;line-height:1.25}
+.event-info small{font-size:10px;font-weight:700;color:var(--muted)}
+.save-event{position:absolute;right:7px;top:7px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffffbd;border-radius:9px;background:#fff9ee;color:#252039;box-shadow:0 2px 10px #241e3255}
+.save-event:hover,.save-event[aria-pressed=true]{background:#ebfd9c;border-color:#d3e77f}
+.save-event[aria-pressed=true] .icon,.detail-save[aria-pressed=true] .icon{fill:currentColor}
+.save-event .icon,.detail-save .icon{width:17px;height:17px}
+.app-nav{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4px;padding:5px 13px 13px;border-top:1px solid #e5ddec;background:#fffbf1;position:relative}
+.app-nav::after{content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:90px;height:3px;border-radius:4px;background:#24203788}
+.app-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-height:41px;gap:1px;padding:3px;white-space:nowrap;border:0;border-radius:6px;background:transparent;color:#655a72;font-size:10px;font-weight:800}
+.app-nav .icon{width:18px;height:18px}
+.app-nav button[aria-pressed=true]{background:#eae3fa;color:#3d2a77}
+.saved-count{position:absolute;left:calc(50% + 8px);top:1px;min-width:13px;padding:1px 3px;border-radius:10px;font-size:8px;background:#dfff6d;color:#272043}
+.empty-state{display:grid;place-content:center;min-height:180px;text-align:center;padding:18px;border:1px dashed #bdb0d7;border-radius:10px;color:var(--muted);font-size:12px}
+.empty-state strong{font-size:14px;color:var(--ink)}
+.empty-state p{margin:4px 0 10px}
+.empty-state button,.back{border:0;background:transparent;color:#4c2b94;font-size:12px;font-weight:800}
+.empty-state button:hover,.back:hover{text-decoration:underline;text-underline-offset:3px}
+.back{display:inline-flex;align-items:center;gap:5px;min-height:35px;padding:3px 0}
+.back .icon{width:17px;height:17px}
+.detail .poster{aspect-ratio:2.1;border-radius:11px;margin:4px 0 12px}
+.detail-meta{color:#57476e;font-size:11px;font-weight:800}
+.detail h2{font:750 21px/1.19 var(--display);letter-spacing:-.035em;margin:4px 0 8px}
+.detail p:not(.detail-meta){color:#4e485f;line-height:1.5;font-size:13px}
+.detail-save{display:inline-flex;align-items:center;gap:6px;min-height:40px;background:#deff77;border:1px solid #c2da77;border-radius:8px;padding:5px 9px;margin-top:12px;font-size:12px;font-weight:800}
+.detail-save:hover{background:#eaff9e}
+@media(max-width:900px){.wrap{width:calc(100% - 58px)}.hero{grid-template-columns:minmax(0,1fr) minmax(312px,.82fr);gap:20px}.hero-copy h1{font-size:clamp(48px,7.15vw,71px)}}
+@media(max-width:690px){.wrap{width:calc(100% - 34px);max-width:500px}.site-header{min-height:57px}.hero{display:block;min-height:auto;padding:22px 0 28px}.hero-copy{padding:8px 0 20px}.hero-copy h1{font-size:clamp(39px,10.8vw,64px);letter-spacing:-.044em}.kicker{margin-bottom:9px}.hero-description{margin:10px 0 13px;font-size:15px;max-width:310px}.main-cta{min-height:43px}.qr-callout{display:none}.phone-stage{padding:0}.stage-art{display:none}.phone{width:100%;height:clamp(515px,calc(100svh - 18px),685px);border:1px solid #eee4f4;border-radius:19px;background:var(--cream);box-shadow:0 14px 32px #130c2a60;padding:0}.phone::before,.phone::after,.statusbar,.app-nav::after{display:none}.phone-screen{grid-template-rows:minmax(0,1fr) 55px;border-radius:18px}.app-nav{padding-bottom:5px}.app-layout{padding-inline:11px}.app-heading h2{font-size:23px}}
+@media(max-width:360px){.wrap{width:calc(100% - 24px)}.brand{font-size:20px}.brand-mark{width:27px;height:27px}.filters button{padding-inline:6px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="logo-mark" viewBox="0 0 24 24"><path d="M5 18V7l7 7 7-7v11M12 3v3M3 11H1m22 0h-2M12 18v3"/></symbol>
+<symbol id="jump" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 5h12v15l-6-4-6 4z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 4.4-8 11-8 11S4 14.4 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m6-6-6 6 6 6"/></symbol>
+</svg>
+<header class="wrap site-header" id="top">
+  <a class="brand" href="#top" aria-label="Місто, на початок"><span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#logo-mark"/></svg></span> місто.</a>
+  <a class="header-link" href="#app">Афіша Києва <svg class="icon" aria-hidden="true"><use href="#jump"/></svg></a>
+</header>
+<main class="wrap hero">
+  <section class="hero-copy" aria-labelledby="hero-title">
+    <p class="kicker">Події міста</p>
+    <h1 id="hero-title">Куди піти<br><span>у Києві?</span></h1>
+    <p class="hero-description">Знайди концерт, виставку чи кінопоказ. Збережи те, що хочеш відвідати.</p>
+    <a class="main-cta" id="open-app" href="#app">Відкрити афішу <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+    <a class="qr-callout" href="#app">
+      <img src="misto-qr.svg" width="78" height="78" alt="QR-код на вебафішу Місто">
+      <span><strong>Відкрий на телефоні</strong><small>Наведи камеру на QR-код</small></span>
+    </a>
+  </section>
+  <section class="phone-stage" aria-label="Вебафіша">
+    <svg class="stage-art" viewBox="0 0 500 510" aria-hidden="true">
+      <defs><radialGradient id="field"><stop stop-color="#987aff" stop-opacity=".5"/><stop offset="1" stop-color="#6251a9" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="250" cy="255" r="245" fill="url(#field)"/>
+      <g stroke="#a38cf4" stroke-opacity=".38" fill="none"><circle cx="250" cy="255" r="231"/><circle cx="250" cy="255" r="204"/><circle cx="250" cy="255" r="175"/><path d="M250 6v498M0 255h500"/></g>
+      <path d="M443 94v24m-12-12h24M46 386v18m-9-9h18" stroke="#e0ff69" stroke-width="2" fill="none"/>
+      <circle cx="56" cy="111" r="5" fill="#bdabff"/><circle cx="457" cy="352" r="4" fill="#e0ff69"/>
+    </svg>
+    <div class="phone" id="app" tabindex="-1">
+      <div class="phone-screen">
+        <div class="statusbar" aria-hidden="true"><span id="phone-time"></span><span class="island"></span><svg class="status-icons" viewBox="0 0 40 14"><path fill="currentColor" d="M1 10h2v2H1zm3-2h2v4H4zm3-2h2v6H7zm3-2h2v8h-2zM15 6a7 7 0 0 1 11 0l-1.3 1.2a5.4 5.4 0 0 0-8.4 0zM17 8a4 4 0 0 1 7 0l-1.3 1.2a2.4 2.4 0 0 0-4.4 0zM20.5 10l1.1 1.2h-2.2z"/><rect x="28" y="4" width="10" height="7" rx="1.4" fill="none" stroke="currentColor"/><rect x="29.5" y="5.4" width="7" height="4.2" rx=".5" fill="currentColor"/><path d="M39 6v3" stroke="currentColor"/></svg></div>
+        <div class="app-view" id="app-view"></div>
+        <nav class="app-nav" aria-label="Розділи афіші">
+          <button type="button" data-tab="feed" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#grid"/></svg>Афіша</button>
+          <button type="button" data-tab="saved" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#bookmark"/></svg>Збережені <span class="saved-count" id="saved-count" hidden></span></button>
+        </nav>
+      </div>
+    </div>
+    <p class="visually-hidden" id="app-status" role="status"></p>
+    <noscript><p>Увімкни JavaScript, щоб переглядати й зберігати події.</p></noscript>
+  </section>
+</main>
+<script>
+const events = [
+  { id:'synth', category:'music', title:'Живі синти', day:1, time:'19:00', place:'Камерна сцена', code:'01', label:'НАЖИВО', colors:['#442aa1','#dcff70'],
+    copy:'Вечір живої електроніки. Аналогові синтезатори, драм-машини та імпровізація без готового сетлиста.',
+    artwork:'<g fill="none" stroke="#e4ff82" stroke-width="1.3" opacity=".8"><circle cx="266" cy="45" r="24"/><circle cx="266" cy="45" r="35"/><circle cx="266" cy="45" r="46"/><circle cx="266" cy="45" r="56"/><path d="m193 106 116-116m-95 117L329-9m-105 119L339-5"/></g><circle cx="266" cy="45" r="18" fill="#dfff79"/><path d="M233 95c18-16 32-19 51-9s25 7 44-3" fill="none" stroke="#fcb6ff" stroke-width="4"/>' },
+  { id:'frames', category:'art', title:'Поза рамкою', day:2, time:'17:30', place:'Виставкова зала', code:'02', label:'ВИСТАВКА', colors:['#ff9176','#281b34'],
+    copy:'Плакати, колажі й роботи на папері. Роздивись, як композиція змінюється, коли деталі виходять за межі аркуша.',
+    artwork:'<g transform="rotate(-13 260 61)"><rect x="214" y="9" width="58" height="83" fill="#ceff70"/><rect x="236" y="30" width="58" height="83" fill="#b494ff"/><rect x="247" y="12" width="58" height="83" fill="none" stroke="#292036" stroke-width="3"/><path d="M256 78h41m-41-8h34m-34-8h27m-27-8h22" fill="none" stroke="#292036" stroke-width="2"/></g>' },
+  { id:'film', category:'film', title:'Кіно після восьмої', day:3, time:'20:00', place:'Мала кінозала', code:'03', label:'КІНОПОКАЗ', colors:['#f8cf65','#2f2732'],
+    copy:'Підбірка короткого метру про міське життя. Після показу можна залишитися на обговорення.',
+    artwork:'<g transform="rotate(-15 269 55)"><rect x="213" y="13" width="109" height="86" rx="5" fill="#302439"/><rect x="228" y="26" width="78" height="58" rx="2" fill="#f89da7"/><path d="m261 40 17 13-17 13Z" fill="#302439"/><path d="M228 20h80m-80 70h80" stroke="#f8cf65" stroke-width="4" stroke-dasharray="5 6"/></g>' },
+  { id:'vinyl', category:'music', title:'Вечір платівок', day:5, time:'18:30', place:'Музична кімната', code:'04', label:'ВІНІЛ', colors:['#8fafff','#24153c'],
+    copy:'Принеси улюблену платівку або послухай, що принесуть інші. У програмі джаз, соул та незалежна музика.',
+    artwork:'<circle cx="266" cy="57" r="49" fill="#251a3e"/><g fill="none" stroke="#a8bbff" opacity=".65"><circle cx="266" cy="57" r="42"/><circle cx="266" cy="57" r="35"/><circle cx="266" cy="57" r="29"/></g><circle cx="266" cy="57" r="18" fill="#ffd56e"/><circle cx="266" cy="57" r="3" fill="#24153c"/><path d="m311 9-22 43" stroke="#f4f2e0" stroke-width="4"/>' },
+  { id:'forms', category:'art', title:'Малі форми', day:6, time:'15:00', place:'Майстерня', code:'05', label:'МАЙСТЕРНЯ', colors:['#d8ff79','#25203b'],
+    copy:'Практична зустріч із паперової пластики. З простих модулів складемо об’ємні форми й поговоримо про їхню будову.',
+    artwork:'<path d="m218 25 40-19 37 24-41 20Z" fill="#fc9cb8"/><path d="m218 25 36 25v42l-36-19Z" fill="#a989fa"/><path d="m254 50 41-20v43l-41 19Z" fill="#3d2c78"/><path d="m269 72 27-13 28 17-27 14Zm0 0 28 18v25l-28-16Z" fill="#ffa379"/>' },
+  { id:'archive', category:'film', title:'Місто в кадрі', day:7, time:'18:00', place:'Кіноклуб', code:'06', label:'КІНОКЛУБ', colors:['#f7b1e6','#301840'],
+    copy:'Документальні короткометражки про двори, вулиці й людей, які щодня змінюють місто.',
+    artwork:'<path d="M209 92V43h20v49m8 0V11h27v81m9 0V52h22v40m8 0V31h19v61" fill="#472b75"/><path d="M203 97h124M217 55v20m30-49v48m9-48v48m26-12v13m29-31v31" fill="none" stroke="#f8c9ed" stroke-width="2"/><circle cx="206" cy="20" r="13" fill="#e0ff78"/>' },
+];
+
+const categories = { all:'Усі', music:'Музика', art:'Мистецтво', film:'Кіно' };
+const appView = document.querySelector('#app-view');
+const savedCount = document.querySelector('#saved-count');
+const storageKey = 'misto-saved-v1';
+const dates = new Intl.DateTimeFormat('uk-UA', { weekday:'short', day:'numeric', month:'short', timeZone:'Europe/Kyiv' });
+const kyivToday = new Intl.DateTimeFormat('en-CA', { year:'numeric', month:'2-digit', day:'2-digit', timeZone:'Europe/Kyiv' }).formatToParts(new Date());
+const dateParts = Object.fromEntries(kyivToday.map(({ type,value }) => [type, value]));
+const kyivNoon = Date.UTC(Number(dateParts.year), Number(dateParts.month) - 1, Number(dateParts.day), 12);
+const drawIcon = (name) => `<svg class="icon" aria-hidden="true"><use href="#${name}"/></svg>`;
+
+let activeTab = 'feed';
+let activeCategory = 'all';
+let activeEvent = null;
+let saved = loadSaved();
+
+function loadSaved() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(storageKey) || '[]');
+    return new Set(Array.isArray(ids) ? ids.filter((id) => events.some((event) => event.id === id)) : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function eventDate(event) {
+  return `${dates.format(new Date(kyivNoon + event.day * 86400000))} · ${event.time}`;
+}
+
+function poster(event) {
+  const [background, ink] = event.colors;
+  const words = event.title.split(' ');
+  const splitAt = words.length === 3 ? words.length - 1 : 1;
+  return `<svg class="poster" viewBox="0 0 338 116" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="${background}" d="M0 0h338v116H0z"/><path d="M13 26h155M13 99h155" stroke="${ink}" stroke-opacity=".42"/><text x="14" y="20" fill="${ink}" font-family="Manrope,sans-serif" font-weight="800" font-size="8.5" letter-spacing="2">${event.label} / ${event.code}</text><g fill="${ink}" font-family="Unbounded,sans-serif" font-size="23" font-weight="740"><text x="13" y="54">${words.slice(0,splitAt).join(' ')}</text><text x="13" y="82">${words.slice(splitAt).join(' ')}</text></g>${event.artwork}</svg>`;
+}
+
+function saveButton(event, detail = false) {
+  const isSaved = saved.has(event.id);
+  const action = isSaved ? 'Прибрати зі збережених' : 'Зберегти';
+  return `<button type="button" class="${detail ? 'detail-save' : 'save-event'}" data-save="${event.id}" aria-pressed="${isSaved}" aria-label="${action} · ${event.title}">${drawIcon('bookmark')}${detail ? ` ${action}` : ''}</button>`;
+}
+
+function eventCard(event) {
+  return `<article class="event-card"><button type="button" class="event-open" data-event="${event.id}">${poster(event)}<span class="event-info"><strong>${event.title}</strong><small>${eventDate(event)} · ${event.place}</small></span></button>${saveButton(event)}</article>`;
+}
+
+function list() {
+  const isSaved = activeTab === 'saved';
+  const shown = events.filter((event) => isSaved ? saved.has(event.id) : activeCategory === 'all' || event.category === activeCategory);
+  const filters = Object.entries(categories).map(([id,label]) => `<button type="button" data-category="${id}" aria-pressed="${id === activeCategory}">${label}</button>`).join('');
+  return `<div class="app-layout"><div class="app-heading"><h2>${isSaved ? 'Збережені' : 'Афіша'}</h2>${isSaved ? '' : `<span class="location">${drawIcon('pin')} Київ</span>`}</div>${isSaved ? '' : `<div class="filters" role="group" aria-label="Категорії подій">${filters}</div>`}${shown.length ? `<div class="event-list">${shown.map(eventCard).join('')}</div>` : `<div class="empty-state"><strong>Тут ще немає подій</strong><p>Збережи подію з афіші, щоб повернутися до неї.</p><button type="button" data-tab="feed">До афіші</button></div>`}</div>`;
+}
+
+function details(event) {
+  return `<article class="app-layout detail"><button class="back" type="button" data-back>${drawIcon('back')} Назад</button>${poster(event)}<p class="detail-meta">${eventDate(event)} · ${event.place}</p><h2>${event.title}</h2><p>${event.copy}</p>${saveButton(event, true)}</article>`;
+}
+
+function render({ reset = false, focus } = {}) {
+  const scroll = appView.scrollTop;
+  appView.innerHTML = activeEvent ? details(activeEvent) : list();
+  appView.scrollTop = reset ? 0 : scroll;
+  for (const tab of document.querySelectorAll('.app-nav [data-tab]')) {
+    tab.setAttribute('aria-pressed', String(tab.dataset.tab === activeTab));
+  }
+  savedCount.hidden = saved.size === 0;
+  savedCount.textContent = saved.size;
+  if (focus) appView.querySelector(focus)?.focus({ preventScroll:true });
+}
+
+function selectTab(tab) {
+  activeTab = tab;
+  activeEvent = null;
+  render({ reset:true });
+}
+
+document.querySelector('#app').addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const { tab, category, event: eventId, save } = button.dataset;
+  if (tab) {
+    selectTab(tab);
+  } else if (category) {
+    activeCategory = category;
+    render({ reset:true, focus:`[data-category="${category}"]` });
+  } else if (eventId) {
+    activeEvent = events.find((item) => item.id === eventId);
+    render({ reset:true, focus:'[data-back]' });
+  } else if (button.hasAttribute('data-back')) {
+    const previous = activeEvent.id;
+    activeEvent = null;
+    render({ reset:true, focus:`[data-event="${previous}"]` });
+  } else if (save) {
+    const removing = saved.has(save);
+    if (removing) saved.delete(save);
+    else saved.add(save);
+    try { localStorage.setItem(storageKey, JSON.stringify([...saved])); } catch {}
+    render({ focus:`[data-save="${save}"]` });
+    document.querySelector('#app-status').textContent = removing ? 'Подію прибрано зі збережених' : 'Подію збережено';
+  }
+});
+
+document.querySelector('#phone-time').textContent = new Intl.DateTimeFormat('uk-UA', {
+  hour:'2-digit', minute:'2-digit', timeZone:'Europe/Kyiv',
+}).format(new Date());
+render();
+</script>
+</body>
+</html>

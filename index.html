@@ -75,6 +75,7 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
 }
 @media (prefers-reduced-motion: reduce) { .zoom span { transition: none; } }
 #lang{font-size:12px;font-weight:600;font-family:inherit;min-height:32px;border-radius:20px;padding:5px 11px;background:transparent;border:1px solid #c3bdb4;color:var(--ink)}#lang:hover{background:#fff} @media(max-width:395px){.masthead nav{gap:8px}.masthead .monogram{display:none}#lang{padding:4px 8px}} @media(max-width:350px){.hero h1{font-size:48px}}
+@media(min-width:671px){.cards.pair{grid-template-columns:1fr 1fr}} .visual.misto,.visual.finder{aspect-ratio:1.39} .visual.misto{background:#f5f5ec} .visual.finder{background:#e7ecec}
 </style>
 </head>
 <body>
@@ -165,6 +166,33 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
       </article>
     </div>
   </section>
+  <section class="section" aria-labelledby="app-title">
+    <div class="section-head"><h2 id="app-title">Пошук і вибір</h2></div>
+    <div class="cards pair">
+      <article class="card">
+        <div class="visual misto">
+          <img src="misto.png" alt="Місто · Афіша подій">
+          <button class="zoom" type="button" aria-label="Збільшити знімок · Місто · Афіша подій"><span aria-hidden="true">+</span></button>
+        </div>
+        <div class="card-body">
+          <h3>Місто · Афіша подій</h3>
+          <p>Я виніс афішу на головну сторінку, щоб події можна було погортати ще до завантаження застосунку. Наведіть камеру телефона на QR-код, і афіша відкриється на ньому.</p>
+          <a class="open" href="misto.html" aria-label="Відкрити афішу">Відкрити афішу <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+      <article class="card">
+        <div class="visual finder">
+          <img src="finder.png" alt="Пошук техніки в прокат">
+          <button class="zoom" type="button" aria-label="Збільшити знімок · Пошук техніки в прокат"><span aria-hidden="true">+</span></button>
+        </div>
+        <div class="card-body">
+          <h3>Пошук техніки в прокат</h3>
+          <p>Що робити, якщо за задану ціну камер немає? Я додав кнопку, яка прибирає тільки обмеження ціни. Місто й категорію вибирати вдруге не доведеться.</p>
+          <a class="open" href="finder.html" aria-label="Спробувати пошук">Спробувати пошук <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
 </main>
 <footer class="wrap">Владислав · Сайти, боти й таблиці</footer>
 
@@ -197,7 +225,7 @@ const one=q=>document.querySelector(q);
 const lang=one('#lang');
 const lines=[
  ['#brand','Portfolio'],['nav a[href="#interactive"]','Web & bots'],['nav a[href="#excel"]','Spreadsheets'],['.hero p',"I build websites and Telegram bots for small businesses. I also like working with spreadsheets, especially when a few numbers can tell you why sales went up."],
- ['#interactive-title','Websites & bots'],['#excel-title','Spreadsheets & automation'],['footer','Vladyslav · Websites, bots and spreadsheets'],['dialog button','Close']
+ ['#interactive-title','Websites & bots'],['#excel-title','Spreadsheets & automation'],['#app-title','Search & discovery'],['footer','Vladyslav · Websites, bots and spreadsheets'],['dialog button','Close']
 ].map(([q,en])=>[one(q),en,one(q).textContent]);
 const cards=[
   ["Yasno · Cleaning service", "What would it cost to clean a 65 m² flat? Add the windows and the oven to see how much extra you’d pay."],
@@ -206,10 +234,12 @@ const cards=[
   ["Café reorder planner", "Ten litres of milk might last one café several days and another just until closing. The workbook works out how much each café needs to order."],
   ["Sales dashboard", "Did sales go up because there were more orders, or because customers spent more per order? I put those figures side by side so you can tell."],
   ["Google Sheets lead tracker", "A second inquiry might include a detail the customer forgot the first time. I flag matching email addresses and keep both messages."],
+  ["Misto · City events", "You can browse the events before installing anything. Scan the QR code to open the guide on your phone."],
+  ["Equipment rental search", "If no camera fits your budget, you can remove the price limit in one tap. The search remembers the city and category."],
 ];
 document.querySelectorAll('.card').forEach((el,i)=>{
  const [title,desc]=cards[i],action=el.querySelector('.open'),zoom=el.querySelector('.zoom'),img=el.querySelector('img');
- for(const [elem,translation] of [[el.querySelector('h3'),title],[el.querySelector('p'),desc],[action.firstChild,['Get a quote ', 'Open chat ', 'Browse coffee ', 'Download Excel ', 'Download Excel ', 'View leads '][i]]])lines.push([elem,translation,elem.textContent]);
+ for(const [elem,translation] of [[el.querySelector('h3'),title],[el.querySelector('p'),desc],[action.firstChild,['Get a quote ', 'Open chat ', 'Browse coffee ', 'Download Excel ', 'Download Excel ', 'View leads ', 'Explore events ', 'Try the search '][i]]])lines.push([elem,translation,elem.textContent]);
  for(const [elem,attr,translation] of [[zoom,'aria-label','Enlarge '+title],[action,'aria-label',(action.hasAttribute('download')?'Download ':'Open ')+title],[img,'alt',title]]){
    lines.push([elem,translation,elem.getAttribute(attr),attr]);
  }
