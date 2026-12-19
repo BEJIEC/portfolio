@@ -9,7 +9,10 @@
   <link rel="stylesheet" href="cleaning-site.css">
   <script src="cleaning-quote.js" defer></script>
 </head>
-<body><div style="background:#262626;color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;font:500 13px/1.35 system-ui,sans-serif"><a id="vk-home" style="color:white;text-decoration:none;padding:3px 0" href="index.html">← До портфоліо</a><span id="vk-label" style="opacity:.8">Владислав</span></div><script>if(new URLSearchParams(location.search).get("lang")==="en"){const home=document.getElementById("vk-home");home.href+="?lang=en";home.textContent="← Portfolio";document.getElementById("vk-label").textContent="Vladyslav"}</script>
+<body>
+<div id="portfolio-nav" data-work="cleaning"></div>
+<script defer src="collection.js"></script>
+
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="spark" viewBox="0 0 32 32"><path fill="currentColor" d="M16 1.5c1.4 8.8 5.7 13.1 14.5 14.5-8.8 1.4-13.1 5.7-14.5 14.5C14.6 21.7 10.3 17.4 1.5 16 10.3 14.6 14.6 10.3 16 1.5Z"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4.5 12h14m-5.5-5.5L18.5 12l-5.5 5.5"/></symbol>

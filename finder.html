@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self' file:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'self' file: 'unsafe-inline'; font-src 'self' file:; base-uri 'none'; form-action 'none'">
   <title>Подбор техники в аренду</title>
   <style>
     @font-face {
@@ -345,6 +345,9 @@
   </style>
 </head>
 <body>
+<div id="portfolio-nav" data-work="finder"></div>
+<script defer src="collection.js"></script>
+
   <main class="shell">
     <header class="topbar">
       <div class="identity"><span class="mark" aria-hidden="true"></span><h1>Техника в аренду</h1></div>

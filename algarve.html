@@ -2,7 +2,7 @@
 <html lang="pt-PT">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; font-src 'self' file:; style-src 'unsafe-inline'; script-src 'self' file: 'unsafe-inline'">
 <title>Casa Sol · Algarve</title>
 <style>
 @font-face{font-family:Manrope;src:url(cleaning-manrope.ttf)}
@@ -63,6 +63,9 @@ h2{font-size:29px;margin:0}
 #copy{padding:13px}
 }
 </style>
+
+<div id="portfolio-nav" data-work="algarve"></div>
+<script defer src="collection.js"></script>
 <header>
 <div class="logo"><svg viewBox="0 0 48 40" aria-hidden="true"><path d="M3 28h42M8 34h32M13 28a11 11 0 0 1 22 0M24 3v8M12 6l4 7M3 15l7 4M36 6l-4 7M45 15l-7 4"/></svg>Casa Sol</div>
 <nav aria-label="Idioma / Language"><button lang="pt" id="pt">PT</button><button lang="en" id="en">EN</button></nav>

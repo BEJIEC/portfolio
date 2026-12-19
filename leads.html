@@ -4,7 +4,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Вхідні заявки · Міні-CRM</title>
 <link rel="stylesheet" href="leads-style.css">
-<div style="background:#262626;color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;font:500 13px/1.35 system-ui,sans-serif"><a id="vk-home" style="color:white;text-decoration:none;padding:3px 0" href="index.html">← До портфоліо</a><span id="vk-label" style="opacity:.8">Владислав</span></div><script>if(new URLSearchParams(location.search).get("lang")==="en"){const home=document.getElementById("vk-home");home.href+="?lang=en";home.textContent="← Portfolio";document.getElementById("vk-label").textContent="Vladyslav"}</script><header class="mast"><div class="container mast-inner"><span class="brand"><span class="brand-mark" aria-hidden="true">↘</span> Вхідні заявки</span><span class="local">Зміни діють до оновлення сторінки</span></div></header>
+
+<div id="portfolio-nav" data-work="leads"></div>
+<script defer src="collection.js"></script>
+<header class="mast"><div class="container mast-inner"><span class="brand"><span class="brand-mark" aria-hidden="true">↘</span> Вхідні заявки</span><span class="local">Зміни діють до оновлення сторінки</span></div></header>
 <main class="container">
   <section class="intro"><div><h1>Заявки з сайту</h1><p>Наступні контакти, прострочені дії та повторні заявки.</p></div><label class="date-label" for="report-date">Перевірити стан на<input id="report-date" type="date" value="2026-12-19" required></label></section>
   <section class="metrics" id="stats" aria-label="Підсумки"></section>

@@ -8,7 +8,10 @@
   <link rel="stylesheet" href="barber-style.css">
   <script src="barber-booking.js" defer></script>
 </head>
-<body><div style="background:#262626;color:white;display:flex;align-items:center;justify-content:space-between;padding:8px 5%;font:500 13px/1.35 system-ui,sans-serif"><a id="vk-home" style="color:white;text-decoration:none;padding:3px 0" href="index.html">← До портфоліо</a><span id="vk-label" style="opacity:.8">Владислав</span></div><script>if(new URLSearchParams(location.search).get("lang")==="en"){const home=document.getElementById("vk-home");home.href+="?lang=en";home.textContent="← Portfolio";document.getElementById("vk-label").textContent="Vladyslav"}</script>
+<body>
+<div id="portfolio-nav" data-work="barber"></div>
+<script defer src="collection.js"></script>
+
   <header class="shell topbar">
     <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>ЗРІЗ<span class="brand-dot">.</span><small>БАРБЕРШОП</small></span></div>
     <div class="top-actions"><span class="status"><i></i> Запис у чаті</span><button class="quiet" id="reset" type="button"><span aria-hidden="true">↻</span> Почати заново</button></div>

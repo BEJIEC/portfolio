@@ -2,279 +2,40 @@
 <html lang="uk">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Владислав — сайти, Telegram-боти, Excel та Google Sheets для малого бізнесу.">
-<title>Владислав · Портфоліо</title>
-<style>
-:root {
-  color-scheme: light;
-  --paper: #f4f2ec;
-  --card: #fffefa;
-  --ink: #252421;
-  --muted: #55544e;
-  --rule: #d9d5cb;
-  --accent: #793735;
-  --serif: Georgia, "Times New Roman", serif;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
-* { box-sizing: border-box; }
-html { scroll-padding-top: 20px; }
-body { margin: 0; background: var(--paper); color: var(--ink); }
-a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-button { font: inherit; cursor: pointer; }
-.wrap { width: min(1280px, calc(100% - 108px)); margin-inline: auto; }
-.masthead { display: flex; align-items: center; justify-content: space-between; min-height: 73px; gap: 20px; border-bottom: 1px solid var(--rule); }
-.signature { display: flex; gap: 10px; align-items: center; font-size: 13px; font-weight: 720; white-space: nowrap; }
-.monogram { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 50%; border: 1px solid var(--accent); color: var(--accent); font: italic 21px/1 var(--serif); }
-nav { display: flex; align-items: center; gap: 25px; color: var(--muted); }
-nav a { font-size: 13px; text-decoration: none; }
-nav a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
-.hero { display: grid; grid-template-columns: 1fr 360px; gap: 32px; align-items: end; padding: 53px 0 43px; border-bottom: 1px solid var(--rule); }
-.hero h1 { font: 400 clamp(62px, 9vw, 132px)/.77 var(--serif); letter-spacing: -.04em; margin: 0; }
-.hero h1 span { color: var(--accent); }
-.hero p { color: var(--muted); font-size: 17px; line-height: 1.5; margin: 0 0 1px; max-width: 340px; }
-.section { padding-top: 24px; }
-.section + .section { margin-top: 36px; border-top: 1px solid var(--rule); }
-.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 15px; }
-.section-head h2 { font: 400 clamp(30px, 3vw, 43px)/1.02 var(--serif); letter-spacing: -.025em; margin: 0; }
-.cards { display: grid; gap: 17px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.card { min-width: 0; border: 1px solid var(--rule); border-radius: 10px; background: var(--card); display: grid; grid-template-rows: auto 1fr; }
-.visual { min-width: 0; background: #e4e0d7; position: relative; aspect-ratio: 1.66; overflow: hidden; border-radius: 9px 9px 0 0; border-bottom: 1px solid var(--rule); }
-.visual img { width: 100%; height: 100%; display: block; object-fit: contain; }
-.visual.cleaning { background: #f3f2e9; }.visual.barber { background: #191713; }.visual.catalog { background: #ebe6dc; }.visual.stock, .visual.sales { background: #e8ebe8; }
-.visual.leads { background: #e7ece8; }
-.zoom { display: grid; place-items: center; position: absolute; inset: 0; width: 100%; padding: 0; color: #211e1b; border: 0; background: transparent; }
-.zoom:focus-visible { outline-offset: -4px; }
-.zoom span { display: grid; place-items: center; position: absolute; right: 9px; bottom: 9px; width: 33px; height: 33px; border: 1px solid #e2dbd3; border-radius: 50%; background: #fffefa; box-shadow: 0 2px 8px #15120e24; font: 400 22px/1 var(--serif); transition: transform .16s ease; }
-.zoom:hover span { transform: scale(1.12); color: var(--accent); }
-.card-body { display: flex; flex-direction: column; align-items: flex-start; padding: 16px 17px 15px; }
-.card h3 { margin: 0; font: 400 clamp(22px, 2vw, 29px)/1.05 var(--serif); letter-spacing: -.02em; }
-.card p { color: var(--muted); font-size: 14px; line-height: 1.43; margin: 7px 0 16px; max-width: 47ch; }
-.open { display: inline-flex; align-items: center; gap: 7px; margin-top: auto; font-size: 13px; font-weight: 730; color: var(--accent); text-decoration: none; padding: 3px 0; }
-.open:hover { text-decoration: underline; text-underline-offset: 4px; }
-.open span { font-size: 15px; }
-footer { margin-top: 34px; padding: 16px 0 24px; border-top: 1px solid var(--rule); color: var(--muted); font-size: 12px; }
-dialog { padding: 12px; width: max-content; max-width: calc(100% - 24px); max-height: calc(100% - 24px); border: 1px solid #d8d0c2; border-radius: 11px; background: var(--card); color: var(--ink); }
-dialog::backdrop { background: #201c19dc; }
-dialog header { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 1px 1px 9px; }
-dialog h2 { margin: 0; font: 400 23px/1.15 var(--serif); }
-dialog button { color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 6px; padding: 5px 9px; font-size: 12px; }
-dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 52px); max-height: calc(100vh - 95px); margin-inline: auto; object-fit: contain; border-radius: 4px; }
-@media (max-width: 1020px) {
-  .wrap { width: calc(100% - 56px); }
-  .hero { grid-template-columns: 1fr 290px; gap: 20px; }.hero p { font-size: 15px; }
-  .cards { gap: 11px; }.card-body { padding-inline: 12px; }
-}
-@media (max-width: 670px) {
-  .wrap { width: calc(100% - 32px); }.masthead { min-height: 62px; gap: 10px; }nav { gap: 13px; }nav a { font-size: 12px; }
-  .signature { font-size: 12px; gap: 5px; }.monogram { width: 27px; height: 27px; font-size: 17px; }
-  .hero { grid-template-columns: 1fr; padding-block: 35px 24px; gap: 17px; }.hero h1 { font-size: clamp(56px, 13vw, 77px); }
-  .cards { grid-template-columns: 1fr; gap: 13px; }.card h3 { font-size: 27px; }.card-body { padding: 13px; }.card p { margin-bottom: 8px; }
-  .section + .section { margin-top: 25px; }.section { padding-top: 18px; }
-}
-@media (prefers-reduced-motion: reduce) { .zoom span { transition: none; } }
-#lang{font-size:12px;font-weight:600;font-family:inherit;min-height:32px;border-radius:20px;padding:5px 11px;background:transparent;border:1px solid #c3bdb4;color:var(--ink)}#lang:hover{background:#fff} @media(max-width:395px){.masthead nav{gap:8px}.masthead .monogram{display:none}#lang{padding:4px 8px}} @media(max-width:350px){.hero h1{font-size:48px}}
-@media(min-width:671px){.cards.pair{grid-template-columns:1fr 1fr}} .visual.misto,.visual.finder{aspect-ratio:1.39} .visual.misto{background:#f5f5ec} .visual.finder{background:#e7ecec}
-#reels{scroll-margin-top:18px}.film{display:flex;align-items:center;justify-content:center;gap:clamp(32px,8vw,110px);padding:30px;background:var(--card);border-radius:12px;border:1px solid var(--rule)}.film video{width:min(340px,42vw,40vh);aspect-ratio:9/16;border-radius:12px;background:#2042ce}.film div{max-width:410px}.film h3{font:400 clamp(34px,4vw,60px)/1.04 var(--serif);letter-spacing:-.035em;margin:18px 0}.film p{color:var(--muted);font-size:17px;line-height:1.5}.film small,.film a{color:var(--accent);font-size:14px;font-weight:600}.film a{text-decoration:underline;text-underline-offset:4px}
-@media(max-width:670px){.film{flex-direction:column;padding:15px;gap:15px}.film video{width:min(100%,39vh)}.film p{font-size:15px}.film h3{margin:8px 0}.masthead nav{gap:9px}.masthead{gap:4px}.monogram{display:none}}@media(max-width:390px){.signature{display:none}.masthead nav{justify-content:space-between;width:100%}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Владислав — Портфоліо</title>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="collection.js"></script>
+<script defer src="home.js"></script>
+<script defer src="sculpture.js"></script>
 </head>
 <body>
-<header class="wrap masthead">
-  <div class="signature"><span class="monogram" aria-hidden="true">В</span> <span id="brand">Портфоліо</span></div>
-  <nav aria-label="Розділи портфоліо"><a href="#interactive">Сайти й боти</a><a href="#excel">Таблиці</a><a href="#reels">Reels</a><button id="lang" type="button" lang="en">EN</button></nav>
+<header>
+<a class="brand" href="index.html"><svg width="40" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="#6688ff" d="M0 3h12l10 21-6 10z"/><path fill="#122fb3" d="m16 34-6-12 12 2z"/><path fill="#264bff" d="M26 2h13L23 34H10z"/></svg><span data-i="0">Владислав</span></a>
+<nav><a href="#works" data-i="1">Роботи</a><button id="bio" data-i="2">Про мене</button></nav>
+<button id="lang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><span>EN</span></button>
 </header>
-<main class="wrap">
-  <section class="hero" aria-labelledby="hello">
-    <h1 id="hello">Владислав<span>.</span></h1>
-    <p>Роблю сайти й Telegram-ботів для малого бізнесу. А ще люблю розбиратися з таблицями, особливо коли кілька цифр можуть пояснити, чому в магазині зросли продажі.</p>
-  </section>
-
-  <section class="section" id="interactive" aria-labelledby="interactive-title">
-    <header class="section-head"><h2 id="interactive-title">Сайти й боти</h2></header>
-    <div class="cards">
-      <article class="card">
-        <div class="visual cleaning">
-          <img src="cleaning-cover.png" alt="Лендінг Ясно з калькулятором вартості прибирання" width="1480" height="890">
-          <button class="zoom" type="button" aria-label="Збільшити знімок лендінгу Ясно"><span aria-hidden="true">+</span></button>
-        </div>
-        <div class="card-body">
-          <h3>Ясно · Прибирання квартир</h3>
-          <p>Скільки коштує прибрати квартиру на 65 м²? А якщо ще помити вікна й духовку? У калькуляторі можна одразу побачити різницю.</p>
-          <a class="open" href="cleaning.html" aria-label="Розрахувати вартість">Розрахувати вартість <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="visual barber">
-          <img src="barber-cover.png" alt="Чат бота ЗРІЗ із тижневим розкладом барбершопу" width="1440" height="840">
-          <button class="zoom" type="button" aria-label="Збільшити знімок бота ЗРІЗ"><span aria-hidden="true">+</span></button>
-        </div>
-        <div class="card-body">
-          <h3>ЗРІЗ · Бот для барбершопу</h3>
-          <p>У Марка є вільне вікно на 11:30. Спробуйте записатися в чаті, а потім скасувати візит. Побачите, як цей час знову з’явиться в розкладі.</p>
-          <a class="open" href="barber.html" aria-label="Відкрити чат">Відкрити чат <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="visual catalog">
-          <img src="catalog-cover.png" alt="Інтерактивна вітрина магазину кави" width="1480" height="872">
-          <button class="zoom" type="button" aria-label="Збільшити знімок магазину кави"><span aria-hidden="true">+</span></button>
-        </div>
-        <div class="card-body">
-          <h3>ЖАР · Крамниця кави</h3>
-          <p>Як знайти каву, якщо з усього опису запам’ятався тільки фундук? Я додав пошук за смаком. Спробуйте ввести «фундук» у каталозі.</p>
-          <a class="open" href="catalog.html" aria-label="Переглянути каву">Переглянути каву <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="section" id="excel" aria-labelledby="excel-title">
-    <header class="section-head"><h2 id="excel-title">Таблиці й автоматизація</h2></header>
-    <div class="cards">
-      <article class="card">
-        <div class="visual stock">
-          <img src="stock-cover.png" alt="Excel-дашборд запасів і дозамовлень кав’ярень" width="1449" height="1036">
-          <button class="zoom" type="button" aria-label="Збільшити знімок дашборду запасів"><span aria-hidden="true">+</span></button>
-        </div>
-        <div class="card-body">
-          <h3>Запаси й дозамовлення</h3>
-          <p>В одній кав’ярні десяти літрів молока вистачить на кілька днів, а в іншій — до вечора. Тому Excel рахує замовлення для кожної точки окремо.</p>
-          <a class="open" href="stock-inventory-reorder.xlsx" download aria-label="Завантажити Excel-книгу обліку запасів">Завантажити Excel <span aria-hidden="true">↓</span></a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="visual sales">
-          <img src="sales-cover.png" alt="Інтерактивний Excel-дашборд продажів із фільтрами та графіками" width="1821" height="1096">
-          <button class="zoom" type="button" aria-label="Збільшити знімок дашборду продажів"><span aria-hidden="true">+</span></button>
-        </div>
-        <div class="card-body">
-          <h3>Дашборд продажів</h3>
-          <p>Виторг зріс. Стало більше замовлень чи люди стали витрачати більше за раз? Щоб це було видно, я поставив поруч виторг, кількість замовлень і середній чек.</p>
-          <a class="open" href="sales-Sales_Dashboard.xlsx" download aria-label="Завантажити Excel-дашборд продажів">Завантажити Excel <span aria-hidden="true">↓</span></a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="visual leads">
-          <img src="leads-cover.png" alt="Міні-CRM з позначками прострочених контактів і дублікатів email">
-          <button class="zoom" type="button" aria-label="Збільшити знімок міні-CRM"><span aria-hidden="true">+</span></button>
-        </div>
-        <div class="card-body">
-          <h3>Міні-CRM у Google Sheets</h3>
-          <p>Повторну заявку я залишаю в таблиці. Раптом клієнт додав щось важливе? Однакові адреси позначені, тож обидва звернення легко знайти.</p>
-          <a class="open" href="leads.html" aria-label="Відкрити заявки">Відкрити заявки <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section class="section" aria-labelledby="app-title">
-    <div class="section-head"><h2 id="app-title">Пошук і вибір</h2></div>
-    <div class="cards pair">
-      <article class="card">
-        <div class="visual misto">
-          <img src="misto.png" alt="Місто · Афіша подій">
-          <button class="zoom" type="button" aria-label="Збільшити знімок · Місто · Афіша подій"><span aria-hidden="true">+</span></button>
-        </div>
-        <div class="card-body">
-          <h3>Місто · Афіша подій</h3>
-          <p>Я виніс афішу на головну сторінку, щоб події можна було погортати ще до завантаження застосунку. Наведіть камеру телефона на QR-код, і афіша відкриється на ньому.</p>
-          <a class="open" href="misto.html" aria-label="Відкрити афішу">Відкрити афішу <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-      <article class="card">
-        <div class="visual finder">
-          <img src="finder.png" alt="Пошук техніки в прокат">
-          <button class="zoom" type="button" aria-label="Збільшити знімок · Пошук техніки в прокат"><span aria-hidden="true">+</span></button>
-        </div>
-        <div class="card-body">
-          <h3>Пошук техніки в прокат</h3>
-          <p>Що робити, якщо за задану ціну камер немає? Я додав кнопку, яка прибирає тільки обмеження ціни. Місто й категорію вибирати вдруге не доведеться.</p>
-          <a class="open" href="finder.html" aria-label="Спробувати пошук">Спробувати пошук <span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section class="section" id="reels" aria-labelledby="reel-title">
-    <div class="section-head"><h2 id="reel-title">Відеомонтаж · Reels</h2></div>
-    <div class="film" id="coast" style="margin-bottom:24px">
-      <video controls playsinline loop preload="none" poster="coast.jpg" src="coast.mp4" aria-labelledby="coast-name"></video>
-      <div><small id="coast-tag">Аерозйомка · 15 секунд · 9:16</small>
-      <h3 id="coast-name">Гори чи море?</h3>
-      <p id="coast-story">Спершу камера летить уздовж хребта, а за мить під нею вже розбиваються хвилі. Зібрав цей маршрут із трьох зйомок з Pexels.</p>
-      <a id="coast-link" href="coast.mp4">Відкрити відео ↗</a></div>
-    </div>
-    <div class="film">
-      <video controls playsinline loop preload="none" poster="find-me.jpg" src="find-me.mp4" aria-labelledby="film-name"></video>
-      <div><small id="film-tag">3D · 15 секунд · 9:16</small>
-      <h3 id="film-name">Знайди мене за 3 секунди</h3>
-      <p id="film-story">Серед сотні качок тільки одна в окулярах. Я дав глядачеві три секунди на пошук і ще одну спробу після перемотки. Увімкніть звук, щоб почути, як качка потрапляє в біт.</p>
-      <a id="film-link" href="find-me.mp4">Відкрити відео ↗</a></div>
-    </div>
-  </section>
+<main>
+<section class="hero">
+<div><h1><span data-i="3">Портфоліо</span><b>.</b></h1>
+<p data-i="4">Створюю сайти й ботів, автоматизую звіти в Excel та Google Sheets. Ще монтую короткі відео.</p></div>
+<div class="art">
+<img src="art-knot.png" alt="" width="1200" height="800">
+<canvas id="knot" aria-hidden="true"></canvas>
+<button id="motion" hidden aria-label="Зупинити рух"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/><path d="M8 5v14l11-7Z"/></svg></button>
+</div>
+</section>
+<section id="works">
+<div class="toolbar">
+<div class="filters"></div>
+<div class="modes">
+<button id="layout-grid" aria-label="Сітка"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z"/></svg></button>
+<button id="layout-list" aria-label="Список"><svg viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+</div>
+</div>
+<div id="cards"></div>
+</section>
 </main>
-<footer class="wrap">Владислав · Сайти, боти й таблиці</footer>
-
-<dialog id="preview" aria-labelledby="preview-title">
-  <header><h2 id="preview-title"></h2><form method="dialog"><button type="submit" autofocus>Закрити</button></form></header>
-  <img id="preview-image" alt="">
-</dialog>
-<script>
-const preview = document.getElementById("preview");
-const previewImage = document.getElementById("preview-image");
-for (const control of document.querySelectorAll(".zoom")) {
-  control.addEventListener("click", () => {
-    const card = control.closest(".card");
-    const source = card.querySelector("img");
-    document.getElementById("preview-title").textContent = card.querySelector("h3").textContent;
-    previewImage.src = source.src;
-    previewImage.alt = source.alt;
-    preview.showModal();
-  });
-}
-preview.addEventListener("click", (event) => {
-  if (event.target !== preview) return;
-  const bounds = preview.getBoundingClientRect();
-  if (event.clientX < bounds.left || event.clientX > bounds.right ||
-      event.clientY < bounds.top || event.clientY > bounds.bottom) preview.close();
-});
-</script>
-<script>
-const one=q=>document.querySelector(q);
-const lang=one('#lang');
-const lines=[
- ['#coast-name','Mountains or sea?'],['#coast-tag','Aerial edit · 15 seconds · 9:16'],['#coast-story','The camera follows a ridge, then suddenly there are waves breaking below. I cut this flight together from three aerial clips on Pexels.'],['#coast-link','Open video ↗'],
- ['#reel-title','Video editing · Reels'],['#film-name','Find me in 3 seconds'],['#film-tag','3D · 15 seconds · 9:16'],['#film-story','Only one of the hundred ducks wears sunglasses. I gave viewers three seconds to spot it and a second chance after the rewind. Turn the sound on to hear the duck quack on beat.'],['#film-link','Open video ↗'],
- ['#brand','Portfolio'],['nav a[href="#interactive"]','Web & bots'],['nav a[href="#excel"]','Spreadsheets'],['.hero p',"I build websites and Telegram bots for small businesses. I also like working with spreadsheets, especially when a few numbers can tell you why sales went up."],
- ['#interactive-title','Websites & bots'],['#excel-title','Spreadsheets & automation'],['#app-title','Search & discovery'],['footer','Vladyslav · Websites, bots and spreadsheets'],['dialog button','Close']
-].map(([q,en])=>[one(q),en,one(q).textContent]);
-const cards=[
-  ["Yasno · Cleaning service", "What would it cost to clean a 65 m² flat? Add the windows and the oven to see how much extra you’d pay."],
-  ["Zriz · Barbershop bot", "Mark has an opening at 11:30. Book it in the chat, then cancel and watch the slot open up again."],
-  ["Zhar · Coffee shop", "I wanted people to find a coffee even if all they remembered was the taste. Try searching for «фундук» (hazelnut) to find the Brazilian roast."],
-  ["Café reorder planner", "Ten litres of milk might last one café several days and another just until closing. The workbook works out how much each café needs to order."],
-  ["Sales dashboard", "Did sales go up because there were more orders, or because customers spent more per order? I put those figures side by side so you can tell."],
-  ["Google Sheets lead tracker", "A second inquiry might include a detail the customer forgot the first time. I flag matching email addresses and keep both messages."],
-  ["Misto · City events", "You can browse the events before installing anything. Scan the QR code to open the guide on your phone."],
-  ["Equipment rental search", "If no camera fits your budget, you can remove the price limit in one tap. The search remembers the city and category."],
-];
-document.querySelectorAll('.card').forEach((el,i)=>{
- const [title,desc]=cards[i],action=el.querySelector('.open'),zoom=el.querySelector('.zoom'),img=el.querySelector('img');
- for(const [elem,translation] of [[el.querySelector('h3'),title],[el.querySelector('p'),desc],[action.firstChild,['Get a quote ', 'Open chat ', 'Browse coffee ', 'Download Excel ', 'Download Excel ', 'View leads ', 'Explore events ', 'Try the search '][i]]])lines.push([elem,translation,elem.textContent]);
- for(const [elem,attr,translation] of [[zoom,'aria-label','Enlarge '+title],[action,'aria-label',(action.hasAttribute('download')?'Download ':'Open ')+title],[img,'alt',title]]){
-   lines.push([elem,translation,elem.getAttribute(attr),attr]);
- }
-});
-function translate(en){
- document.documentElement.lang=en?'en':'uk';
- document.title=en?'Vladyslav · Portfolio':'Владислав · Портфоліо';
- one('nav').setAttribute('aria-label',en?'Portfolio sections':'Розділи портфоліо');
- one('#hello').firstChild.textContent=en?'Vladyslav':'Владислав';
- for(const [el,english,uk,attr] of lines){const s=en?english:uk;if(attr)el.setAttribute(attr,s);else el.textContent=s}
- document.querySelectorAll('a.open:not([download])').forEach(el=>{el.href=el.getAttribute('href').split('?')[0]+(en?'?lang=en':'')});lang.textContent=en?'UA':'EN';lang.lang=en?'uk':'en';
-}
-lang.onclick=()=>{const en=document.documentElement.lang==='uk';translate(en);const u=new URL(location.href);if(en)u.searchParams.set('lang','en');else u.searchParams.delete('lang');history.replaceState(null,'',u)};
-translate(new URLSearchParams(location.search).get('lang')==='en');
-</script>
-</body>
-</html>
+<footer><span data-i="0">Владислав</span><a href="#" data-i="5">Нагору ↑</a></footer>
+<dialog><form method="dialog"><button aria-label="Закрити">×</button></form><h2 data-i="2"></h2><p data-i="6"></p><p data-i="7"></p></dialog>
+</body></html>
