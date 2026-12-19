@@ -76,12 +76,14 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
 @media (prefers-reduced-motion: reduce) { .zoom span { transition: none; } }
 #lang{font-size:12px;font-weight:600;font-family:inherit;min-height:32px;border-radius:20px;padding:5px 11px;background:transparent;border:1px solid #c3bdb4;color:var(--ink)}#lang:hover{background:#fff} @media(max-width:395px){.masthead nav{gap:8px}.masthead .monogram{display:none}#lang{padding:4px 8px}} @media(max-width:350px){.hero h1{font-size:48px}}
 @media(min-width:671px){.cards.pair{grid-template-columns:1fr 1fr}} .visual.misto,.visual.finder{aspect-ratio:1.39} .visual.misto{background:#f5f5ec} .visual.finder{background:#e7ecec}
+#reels{scroll-margin-top:18px}.film{display:flex;align-items:center;justify-content:center;gap:clamp(32px,8vw,110px);padding:30px;background:var(--card);border-radius:12px;border:1px solid var(--rule)}.film video{width:min(340px,42vw,40vh);aspect-ratio:9/16;border-radius:12px;background:#2042ce}.film div{max-width:410px}.film h3{font:400 clamp(34px,4vw,60px)/1.04 var(--serif);letter-spacing:-.035em;margin:18px 0}.film p{color:var(--muted);font-size:17px;line-height:1.5}.film small,.film a{color:var(--accent);font-size:14px;font-weight:600}.film a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:670px){.film{flex-direction:column;padding:15px;gap:15px}.film video{width:min(100%,39vh)}.film p{font-size:15px}.film h3{margin:8px 0}.masthead nav{gap:9px}.masthead{gap:4px}.monogram{display:none}}@media(max-width:390px){.signature{display:none}.masthead nav{justify-content:space-between;width:100%}}
 </style>
 </head>
 <body>
 <header class="wrap masthead">
   <div class="signature"><span class="monogram" aria-hidden="true">В</span> <span id="brand">Портфоліо</span></div>
-  <nav aria-label="Розділи портфоліо"><a href="#interactive">Сайти й боти</a><a href="#excel">Таблиці</a><button id="lang" type="button" lang="en">EN</button></nav>
+  <nav aria-label="Розділи портфоліо"><a href="#interactive">Сайти й боти</a><a href="#excel">Таблиці</a><a href="#reels">Reels</a><button id="lang" type="button" lang="en">EN</button></nav>
 </header>
 <main class="wrap">
   <section class="hero" aria-labelledby="hello">
@@ -193,6 +195,16 @@ dialog img { display: block; width: auto; height: auto; max-width: calc(100vw - 
       </article>
     </div>
   </section>
+  <section class="section" id="reels" aria-labelledby="reel-title">
+    <div class="section-head"><h2 id="reel-title">Відеомонтаж · Reels</h2></div>
+    <div class="film">
+      <video controls playsinline loop preload="none" poster="find-me.jpg" src="find-me.mp4" aria-labelledby="film-name"></video>
+      <div><small id="film-tag">3D · 15 секунд · 9:16</small>
+      <h3 id="film-name">Знайди мене за 3 секунди</h3>
+      <p id="film-story">Серед сотні качок тільки одна в окулярах. Я дав глядачеві три секунди на пошук і ще одну спробу після перемотки. Увімкніть звук, щоб почути, як качка потрапляє в біт.</p>
+      <a id="film-link" href="find-me.mp4">Відкрити відео ↗</a></div>
+    </div>
+  </section>
 </main>
 <footer class="wrap">Владислав · Сайти, боти й таблиці</footer>
 
@@ -224,6 +236,7 @@ preview.addEventListener("click", (event) => {
 const one=q=>document.querySelector(q);
 const lang=one('#lang');
 const lines=[
+ ['#reel-title','Video editing · Reels'],['#film-name','Find me in 3 seconds'],['#film-tag','3D · 15 seconds · 9:16'],['#film-story','Only one of the hundred ducks wears sunglasses. I gave viewers three seconds to spot it and a second chance after the rewind. Turn the sound on to hear the duck quack on beat.'],['#film-link','Open video ↗'],
  ['#brand','Portfolio'],['nav a[href="#interactive"]','Web & bots'],['nav a[href="#excel"]','Spreadsheets'],['.hero p',"I build websites and Telegram bots for small businesses. I also like working with spreadsheets, especially when a few numbers can tell you why sales went up."],
  ['#interactive-title','Websites & bots'],['#excel-title','Spreadsheets & automation'],['#app-title','Search & discovery'],['footer','Vladyslav · Websites, bots and spreadsheets'],['dialog button','Close']
 ].map(([q,en])=>[one(q),en,one(q).textContent]);
