@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>Плин · Термопляшка 600 мл</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162c25;--paint:#427563;--sky:#dde8db;--ridge:#99bcac}
+body{margin:0;background:#faf9f4;color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header,main{margin:auto;width:min(90%,1140px)}
+header,.row,.step,button,.choice{display:flex;align-items:center;justify-content:space-between}
+header{height:86px;border-bottom:1px solid #d7dcd4}
+.logo{font-size:32px;font-weight:850;letter-spacing:-2px;display:flex;align-items:center;gap:10px}
+.logo svg{width:42px}
+small{font-size:13px;color:#52625b}
+main{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:7%;padding:clamp(24px,5vh,68px) 0}
+figure{position:relative;margin:0;background:var(--sky);border-radius:28px;overflow:hidden;height:clamp(460px,72vh,675px)}
+figure svg{position:absolute;width:100%;height:100%;inset:0}
+figcaption{position:absolute;bottom:21px;left:26px;color:#fff;font-size:13px;font-weight:650;letter-spacing:.04em}
+#number{margin-right:14px;font-variant-numeric:tabular-nums}
+section{min-width:0}
+.tag{font-size:12px;letter-spacing:.18em;font-weight:750;color:#58675e}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,4.65vw,60px);line-height:1.06;letter-spacing:-.064em;margin:16px 0 12px}
+p{max-width:400px;color:#53615b;line-height:1.55}
+.price{margin:18px 0 24px;font-size:28px;font-weight:700;letter-spacing:-.045em}
+.price small{font-weight:400;letter-spacing:0;margin-left:7px}
+fieldset{padding:0;border:0;margin:0;min-width:0}
+legend{padding:0;margin-bottom:10px;font-weight:650}
+.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.choice{position:relative;flex-direction:column;cursor:pointer;font-size:14px;gap:7px;padding:13px 0 10px;isolation:isolate}
+.choice input{position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;margin:0}
+.choice span:before{content:'';position:absolute;inset:0;border:1px solid #d8dcd3;border-radius:14px;z-index:-1}
+.choice input:checked~span:before{box-shadow:inset 0 0 0 1px;border-color:currentColor;background:white}
+.choice input:focus-visible~span:before,button:focus-visible{outline:3px solid #ad622e;outline-offset:3px}
+.choice i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;box-shadow:inset 0 1px 3px #0002;font-style:normal;color:white}
+.choice input:checked+i:after{content:'✓';font-weight:bold}
+.choice:nth-child(3) i{color:#422b11}
+.row{gap:12px}
+.buy{margin:24px 0 12px}
+button{font:inherit;font-weight:650;border:0;background:none;color:inherit;cursor:pointer;justify-content:center;padding:0}
+.step{border:1px solid #cbd3ca;border-radius:32px}
+.step button{font-size:21px;width:42px;height:52px}
+.step output{min-width:28px;text-align:center;font-variant-numeric:tabular-nums}
+button:disabled{opacity:.3;cursor:default}
+.primary{background:var(--ink);color:white;min-height:54px;border-radius:32px;gap:14px;flex:1;padding:10px 14px}
+.primary:hover{background:#285949}
+.primary svg{width:21px;flex:none}
+.note{display:block;text-align:center}
+dialog{color:inherit;width:min(92%,450px);border:0;border-radius:24px;padding:26px;background:#faf9f4}
+dialog::backdrop{background:#0b1b16a6}
+h2{font-size:26px;letter-spacing:-.05em}
+#close{width:36px;height:36px;border-radius:50%;background:#e8ebe5;font-size:23px}
+.item{display:flex;gap:17px;align-items:center;margin:22px 0}
+.item svg{width:82px;height:112px;background:var(--sky);border-radius:12px}
+.item span{display:block;margin-top:5px}
+.total{border-top:1px solid #d7dcd4;padding:18px 0;font-size:20px}
+dialog p{font-size:14px}
+dialog .primary{width:100%;margin-top:20px}
+@media(max-width:940px){main{gap:4%;grid-template-columns:1fr 1.1fr}.step button{width:36px}.primary{font-size:14px;gap:7px}.choice{font-size:13px}}
+@media(max-width:760px){
+header,main{width:min(92%,510px)}header{height:59px}.logo{font-size:26px;gap:6px}.logo svg{width:32px}
+main{display:block;padding:14px 0 25px}figure{height:clamp(215px,34svh,345px);border-radius:18px}
+figcaption{left:14px;bottom:12px;font-size:11px}#number{margin-right:6px}
+section{margin-top:18px}.tag{font-size:10px}h1{margin:6px 0 7px;font-size:clamp(31px,9vw,44px)}p{font-size:14px}
+.price{font-size:23px;margin:10px 0}legend{font-size:14px;margin-bottom:6px}.choices{gap:5px}
+.choice{padding:9px 0 7px;gap:4px}.choice i{width:28px;height:28px}.buy{margin:16px 0 10px;gap:8px}
+.step button{height:46px}.primary{min-height:48px;padding:9px 10px}.note{font-size:12px}
+}
+@media(max-width:365px){.buy .primary svg{display:none}.choice{font-size:12px}.buy .primary{font-size:13px}dialog{padding:18px}h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="logo"><svg viewBox="0 0 48 30" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M3 12Q11 1 23 8T45 4M3 24Q11 13 23 20T45 16"/></svg>плин</div><small>Перегляд без покупки</small></header>
+<main>
+<figure>
+<svg viewBox="0 0 540 620" role="img" aria-label="Термопляшка Плин" id="scene" overflow="visible">
+<defs>
+<linearGradient id="shade"><stop stop-opacity=".45"/><stop offset=".08" stop-opacity=".15"/><stop offset=".24" stop-color="white" stop-opacity=".18"/><stop offset=".43" stop-color="white" stop-opacity=".05"/><stop offset=".72" stop-opacity=".04"/><stop offset=".94" stop-opacity=".32"/><stop offset="1" stop-opacity=".16"/></linearGradient>
+<linearGradient id="steel"><stop stop-color="#555955"/><stop offset=".16" stop-color="#e7e6de"/><stop offset=".38" stop-color="#a3a49f"/><stop offset=".56" stop-color="#fafaf6"/><stop offset=".84" stop-color="#727573"/><stop offset="1" stop-color="#cacac4"/></linearGradient>
+<linearGradient id="lid"><stop stop-color="#101915"/><stop offset=".24" stop-color="#48534d"/><stop offset=".6" stop-color="#27332c"/><stop offset=".96" stop-color="#101511"/><stop offset="1" stop-color="#373e38"/></linearGradient>
+<pattern id="rib" width="5" height="3" patternUnits="userSpaceOnUse"><path d="M1 0v3" stroke="white" opacity=".13"/><path d="M3 0v3" stroke="black" opacity=".28"/></pattern>
+<filter id="blur" x="-60%" y="-200%" width="220%" height="500%"><feGaussianBlur stdDeviation="13"/></filter>
+<path id="shell" d="M-62 165Q0 171 62 165C62 199 91 193 91 235V528Q91 558 70 562Q0 572-70 562Q-91 558-91 528V235C-91 193-62 199-62 165Z"/>
+<g id="bottle">
+<path d="M-48 114V89C-48 26 48 26 48 89V114" stroke="#18251e" fill="none" stroke-width="19"/>
+<path d="M-51 108V89C-51 24 49 24 49 89" stroke="#647066" opacity=".7" fill="none" stroke-width="4"/>
+<rect x="-63" y="133" width="126" height="50" rx="6" fill="url(#steel)"/>
+<path d="M-70 108Q-70 98-57 97Q0 92 57 97Q70 98 70 108V149Q0 157-70 149Z" fill="url(#lid)"/>
+<path d="M-70 107Q0 102 70 107V141Q0 148-70 141Z" fill="url(#rib)"/>
+<path d="M-68 149Q0 156 68 149" fill="none" stroke="#101810" stroke-width="5"/>
+<use href="#shell" fill="var(--paint)"/><use href="#shell" fill="url(#shade)"/>
+<path d="M-86 222Q-82 211-66 202M-80 551Q-10 563 75 552" fill="none" stroke="white" stroke-opacity=".17" stroke-width="3"/>
+<path d="M-77 555Q0 567 77 555" stroke="#000" stroke-opacity=".18" fill="none" stroke-width="4"/>
+<g fill="#fffdf5" text-anchor="middle"><text y="382" font-family="Arial,sans-serif" font-size="45" font-weight="bold" letter-spacing="-3">плин</text><text y="510" font-size="11" letter-spacing="3">600 МЛ</text></g>
+</g>
+</defs>
+<circle cx="392" cy="184" r="134" fill="#fff7dc"/>
+<path d="M-650 365Q-90 220 135 353T665 300L1190 230V900H-650Z" fill="var(--ridge)"/>
+<path d="M-650 470Q-40 560 258 417T1190 360V900H-650Z" fill="var(--paint)" opacity=".65"/>
+<path d="M-650 430Q-220 356 50 458T580 506T1190 480V900H-650Z" fill="var(--paint)"/>
+<path d="M-650 430Q-220 356 50 458T580 506T1190 480V900H-650Z" fill="#102622" opacity=".21"/>
+<ellipse cx="291" cy="564" rx="144" ry="14" fill="#0c1610" opacity=".45" filter="url(#blur)"/>
+<use href="#bottle" transform="translate(270 0) rotate(10 0 315)"/>
+</svg>
+<figcaption><span id="number"></span><span id="caption"></span></figcaption>
+</figure>
+<section>
+<div class="tag">Термопляшка  /  600 мл</div>
+<h1>Плин 600</h1>
+<p>Для ранкової кави й води в дорогу. Подвійні сталеві стінки, матове покриття та кришка з петлею.</p>
+<div class="price">890 ₴<small>за штуку</small></div>
+<fieldset><legend>Колір</legend><div class="choices"></div></fieldset>
+<div class="row buy">
+<div class="step" role="group" aria-label="Кількість"><button id="minus" aria-label="Зменшити кількість">−</button><output id="qty">1</output><button id="plus" aria-label="Збільшити кількість">+</button></div>
+<button id="checkout" class="primary" aria-haspopup="dialog">Швидке оформлення <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+</div>
+<small class="note" aria-live="polite" id="sum"></small>
+</section>
+</main>
+<dialog aria-labelledby="heading">
+<div class="row"><h2 id="heading">Ваш вибір</h2><button id="close" aria-label="Закрити">×</button></div>
+<div class="item"><svg viewBox="-180 0 360 620" aria-hidden="true"><use href="#bottle"/></svg><div><strong>Плин · 600&nbsp;мл</strong><span id="selected"></span><span id="calc"></span></div></div>
+<div class="row total"><b>Разом</b><strong id="total"></strong></div>
+<p>Це перегляд без покупки. Замовлення не надсилається, оплати немає.</p>
+<button class="primary" id="back">Змінити вибір</button>
+</dialog>
+<script>
+const colors=[['Хвоя','#386655','#dce8de','#a3c5b2'],['Глина','#b95137','#f6e0d0','#deae91'],['Пісок','#c9a36f','#f4ecda','#dbc397'],['Ніч','#354468','#dde4f5','#99a9c7']];
+const $=s=>document.querySelector(s);
+let count=1;
+function update(){
+ const i=Number($('input:checked').value),[name,...palette]=colors[i];
+ ['--paint','--sky','--ridge'].forEach((prop,j)=>document.documentElement.style.setProperty(prop,palette[j]));
+ $('#scene').setAttribute('aria-label','Термопляшка Плин, колір '+name);
+ $('#caption').textContent=name;$('#number').textContent='0'+(i+1)+' / 04';
+ $('#qty').value=count;$('#minus').disabled=count<=1;$('#plus').disabled=count>=20;
+ const total=(890*count).toLocaleString('uk-UA')+' ₴';
+ $('#sum').textContent='Разом '+total+' · Перегляд без покупки';
+ $('#selected').textContent='Колір · '+name;
+ $('#calc').textContent=count+' шт. × 890 ₴';$('#total').textContent=total;
+}
+colors.forEach(([name,hex],i)=>{
+ const label=document.createElement('label');label.className='choice';
+ label.innerHTML='<input type="radio" name="color" value="'+i+'"><i style="background:'+hex+'"></i><span>'+name+'</span>';
+ label.firstChild.checked=i===0;label.firstChild.onchange=update;$('.choices').append(label)
+});
+$('#minus').onclick=()=>{count=Math.max(1,count-1);update()};
+$('#plus').onclick=()=>{count=Math.min(20,count+1);update()};
+$('#checkout').onclick=()=>$('dialog').showModal();
+$('#back').onclick=$('#close').onclick=()=>$('dialog').close();
+window.addEventListener('pageshow',update);update();
+</script></body></html>
