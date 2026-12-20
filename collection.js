@@ -40,6 +40,9 @@
   add('espresso-lesson','video',['Еспресо','Espresso'],['Відеоурок','Video lesson'],
     ['Короткий урок про еспресо. Його можна дивитися без звуку.','A short espresso lesson you can follow with the sound off.'],
     'art-espresso-lesson.jpg','espresso-lesson.mp4','0:16');
+  add('match','data',['Звірка каталогів','Catalog comparison'],['Порівняння CSV і JSON','Compare CSV and JSON'],
+    ['Зіставте два прайси за моделлю й обсягом. Збіги та спірні позиції можна зберегти окремо.','Match two price lists by model and capacity. Save matched items and rows that need review separately.'],
+    'match-cover.png','match.html');
   function href(item, group='all', lang='uk', layout='grid') {
     const viewer = /\.(mp4|xlsx)$/.test(item.file);
     const url = new URL(viewer ? 'view.html' : item.file, root);
@@ -79,7 +82,7 @@
       favicon.href = icon;
       document.head.append(favicon);
     }
-    document.title += ' · ' + brand;
+    if (current.id !== 'match') document.title += ' · ' + brand;
   }
   const shadow = host.attachShadow({mode:'open'});
   shadow.innerHTML = `<style>
@@ -106,6 +109,28 @@
     <a data-next href="${href(next,group,lang,layout)}" aria-label="${i?'Next':'Наступна'} · ${next.title[i]}" title="${next.title[i]}"><span>${i?'Next':'Наступна'}</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 3l7 7-7 7M18 10H2"/></svg></a>
     </div>
   </nav>`;
+  if (current.id === 'match') {
+    function switchNav(code) {
+      const en=code==='en', ru=code==='ru', language=en?'en':'uk';
+      const nav=shadow.querySelector('nav');
+      nav.lang=code;
+      nav.ariaLabel=en?'Portfolio':ru?'Портфолио':'Портфоліо';
+      const back=nav.querySelector('[data-home]');
+      const name=en?'Kadrolad':'Кадролад';
+      back.lastChild.textContent=name;
+      back.ariaLabel=name+' · '+nav.ariaLabel;
+      home.searchParams.set('lang',language);
+      back.href=home.href;
+      for(const [key,item,label] of [['prev',prev,en?'Previous':ru?'Назад':'Попередня'],['next',next,en?'Next':ru?'Далее':'Наступна']]){
+        const a=nav.querySelector('[data-'+key+']');
+        a.href=href(item,group,language,layout);
+        a.title=item.title[+en];a.ariaLabel=label+' · '+a.title;
+        a.querySelector('span').textContent=label;
+      }
+    }
+    switchNav(document.documentElement.lang);
+    document.addEventListener('match-language',e=>switchNav(e.detail));
+  }
   if (!viewer) return;
   document.documentElement.lang = lang;
   document.title = current.title[i] + ' · ' + brand;

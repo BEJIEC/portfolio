@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="uk"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' file:; font-src 'self' file:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Звірка каталогів</title>
+<meta name="description" content="Зіставте два каталоги CSV або JSON у браузері. Перегляньте збіги, різні обсяги й відсутні товари та збережіть CSV.">
+<style>
+@font-face{font-family:Manrope;src:url(cleaning-manrope.ttf);font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#11182c;--muted:#57647b;--line:#d7dfe8;--teal:#006555;--mint:#66f4cf;--coral:#ff855d}
+body{margin:0;background:#f2f5f8;color:var(--ink);font:550 15px/1.5 Manrope,system-ui,sans-serif}
+header{background:var(--ink);color:white;padding:36px 0 90px}
+.wrap,main{width:min(92%,1160px);margin:auto}
+.row,.actions,.right,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.row{justify-content:space-between}
+.right{gap:7px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4.5vw,60px);line-height:1.12;letter-spacing:-.055em}
+h1:after{content:'.';color:var(--coral)}
+header p{margin-top:14px;color:#ccd6e5;max-width:740px;font-size:16px}
+h2{font-size:21px;letter-spacing:-.035em}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%;min-width:0}
+button,select,summary{cursor:pointer}
+button,select,input,textarea,.file{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:white}
+button,.file{font-weight:750;font-size:14px;display:inline-flex;justify-content:center;align-items:center;gap:8px;cursor:pointer;min-height:43px}
+button:hover,.file:hover,select:hover{border-color:#138a7a}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible,.file:focus-within{outline:3px solid #159e8c;outline-offset:3px}
+#language{background:#202d46;color:white;border-color:#40506d;padding:8px;font-size:14px}
+main{margin-top:-60px;padding-bottom:50px}
+.inputs,.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:white;border:1px solid #e1e6ed;border-radius:20px;padding:clamp(16px,2vw,25px);box-shadow:0 7px 22px #18244606;min-width:0}
+.letter{font-size:15px;background:#bcf7e8;padding:6px 12px;border-radius:10px}
+.panel:nth-child(2) .letter{background:#ffdfd2}
+.file{position:relative;overflow:hidden;background:#f8fafc}
+.file input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+textarea,pre{display:block;width:100%;resize:vertical;white-space:pre;overflow:auto;font:13px/1.6 ui-monospace,monospace;background:#f7f9fc;border-radius:10px;padding:12px;margin:15px 0 8px}
+textarea{height:106px}
+textarea::placeholder{color:#647189}
+small,.hint,.status,.meta{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.status{min-height:20px}
+.error{color:#a43214}
+.map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+.map label{font-size:13px;color:var(--muted);font-weight:700}
+.map select{width:100%;margin-top:5px;padding:9px 4px;color:var(--ink);font-weight:600;font-size:14px}
+#controls{margin:18px 0 12px}
+#run,#save{background:var(--ink);color:var(--mint);border:1px solid var(--ink);padding-inline:24px}
+#run:hover,#save:hover{background:#233457}
+#reset{color:var(--muted);border-color:transparent;background:none}
+details{margin:16px 0;color:var(--muted);font-size:14px}
+summary{font-weight:750;color:var(--teal)}
+details p{margin:10px 0}
+pre{margin:0;border:1px solid var(--line);max-height:165px}
+#results{margin-top:26px;scroll-margin:14px}
+#totals{margin:6px 0 18px}
+.tabs{gap:6px}
+.tabs button{font-size:13px;padding:8px 12px;border-radius:24px;min-height:38px}
+.tabs button[aria-pressed=true]{color:#063d36;background:var(--mint);border-color:var(--mint)}
+#search{font-size:14px;width:220px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;margin:18px 0 12px}
+th,td{text-align:left;overflow-wrap:anywhere;padding:14px 12px;vertical-align:top;border-bottom:1px solid #e6ebf1}
+th{background:#f4f7fa;font-size:13px;color:var(--muted)}
+th:last-child{width:25%}
+td a{color:var(--teal);text-underline-offset:3px}
+td strong{font-size:16px;display:block}
+td b{display:inline-block;margin-top:5px}
+.pill{font-size:13px;font-weight:750;background:#e8edf6;color:#394968;border-radius:7px;padding:4px 9px;display:inline-block;margin-bottom:4px}
+.match{background:#d7f7eb;color:#005949}
+.check{background:#ffeadf;color:#8d3417}
+[hidden]{display:none!important}
+@media(max-width:880px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.inputs{gap:12px}.actions{gap:7px}}
+@media(max-width:720px){
+.inputs,.pair{grid-template-columns:1fr}
+header{padding:23px 0 76px}
+header p{font-size:14px}
+h1{font-size:clamp(26px,6.9vw,36px)}
+h2{font-size:18px}
+textarea{height:85px;font-size:14px}
+#controls{align-items:stretch}
+#controls .actions{flex:1 0 100%}
+#run,#example{flex:1;padding:10px 6px}
+#reset{padding:4px;min-height:30px}
+#search,#save{width:100%}
+thead{display:none}
+table,tbody{display:block}
+tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;border-top:1px solid var(--line);padding:15px 0}
+td{display:block;border:none;padding:0}
+td:last-child{grid-column:1/-1}
+td[data-side]:before{content:attr(data-side);display:block;color:var(--muted);font-size:12px;font-weight:800;margin-bottom:3px}
+td strong{font-size:14px}
+.tabs button{font-size:12px;padding:7px 9px}
+}
+</style>
+<script defer src="collection.js"></script>
+</head><body>
+<div id="portfolio-nav" data-work="match"></div>
+<header><div class="wrap">
+<div class="row"><h1 data-t="title"></h1><select id="language" aria-label="Мова / Language"><option value="uk">UA</option><option value="en">EN</option><option value="ru">RU</option></select></div>
+<p data-t="intro"></p></div></header>
+<main>
+<div class="inputs"></div>
+<template id="source">
+<section class="panel">
+<div class="row"><div class="right"><b class="letter"></b><h2 data-t="source"></h2></div>
+<label class="file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"/></svg><span data-t="open"></span><input type="file" accept=".csv,.json,.tsv,text/csv,application/json"></label></div>
+<textarea spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off"></textarea>
+<div class="status" role="status"></div><div class="map"></div>
+</section>
+</template>
+<div class="row" id="controls"><div class="actions"><button id="run" data-t="run"></button><button id="example" data-t="example"></button></div><button id="reset" data-t="reset"></button></div>
+<div id="error" class="error" role="alert"></div>
+<details><summary data-t="guide"></summary>
+<p data-t="formats"></p><div class="pair"><pre id="csv"></pre><pre id="json"></pre></div><p data-t="rules"></p><p data-t="privacy"></p></details>
+<section id="results" class="panel" hidden>
+<div class="row"><h2 data-t="results"></h2><button data-t="save" id="save"></button></div>
+<p class="hint" id="totals"></p>
+<div class="row"><div class="tabs"></div><input type="search" id="search" autocomplete="off" spellcheck="false"></div>
+<table><thead><tr><th>A</th><th>B</th><th data-t="status"></th></tr></thead><tbody></tbody></table>
+<div class="row"><p class="hint" id="range" aria-live="polite"></p><div class="right"><button id="prev" aria-label="←">←</button><button id="next" aria-label="→">→</button></div></div>
+</section>
+</main>
+<script>
+(() => {
+  "use strict";
+
+  const maxBytes = 2 * 1024 * 1024;
+  const maxRows = 10_000;
+  const maxColumns = 64;
+  const maxFieldLength = 4_096;
+  const separators = [",", ";", "\t"];
+
+  function fail(code) {
+    throw new Error(code);
+  }
+
+  function checkField(value) {
+    if (value.length > maxFieldLength) fail("FIELD");
+    return value;
+  }
+
+  function checkHeaders(fields) {
+    if (fields.length > maxColumns) fail("COLUMNS");
+    const headers = fields.map((field) => checkField(field).trim());
+    if (!headers.length || headers.includes("") || new Set(headers).size !== headers.length) {
+      fail("HEADER");
+    }
+    return headers;
+  }
+
+  function isLineEnd(character) {
+    return character === "\r" || character === "\n";
+  }
+
+  function readCsvRow(text, separator, start) {
+    const fields = [];
+    let position = start;
+    while (true) {
+      if (fields.length === maxColumns) fail("COLUMNS");
+      if (text[position] === '"') {
+        const valueStart = ++position;
+        let quote = text.indexOf('"', position);
+        while (quote !== -1 && text[quote + 1] === '"') {
+          quote = text.indexOf('"', quote + 2);
+        }
+        if (quote === -1) fail("CSV");
+        fields.push(text.slice(valueStart, quote).replace(/""/g, '"'));
+        position = quote + 1;
+      } else {
+        const valueStart = position;
+        while (position < text.length && text[position] !== separator && !isLineEnd(text[position])) {
+          if (text[position] === '"') fail("CSV");
+          position += 1;
+        }
+        fields.push(text.slice(valueStart, position));
+      }
+
+      if (position === text.length) return { fields, end: position };
+      if (isLineEnd(text[position])) {
+        const newlineLength = text[position] === "\r" && text[position + 1] === "\n" ? 2 : 1;
+        return { fields, end: position + newlineLength };
+      }
+      if (text[position] !== separator) fail("CSV");
+      position += 1;
+    }
+  }
+
+  function parseCsv(text) {
+    let headerRow;
+    let separator;
+    for (const candidate of separators) {
+      let row;
+      try {
+        row = readCsvRow(text, candidate, 0);
+      } catch (error) {
+        if (error.message !== "CSV") throw error;
+        continue;
+      }
+      if (!headerRow || row.fields.length > headerRow.fields.length) {
+        headerRow = row;
+        separator = candidate;
+      }
+    }
+    if (!headerRow) fail("CSV");
+    const headers = checkHeaders(headerRow.fields);
+    const rows = [];
+
+    let position = headerRow.end;
+    while (position < text.length) {
+      if (rows.length === maxRows) fail("ROWS");
+      const row = readCsvRow(text, separator, position);
+      if (row.fields.length !== headers.length) fail("CSV");
+      rows.push(row.fields.map(checkField));
+      position = row.end;
+    }
+    if (!rows.length) fail("EMPTY");
+    return { headers, rows };
+  }
+
+  function isRecord(value) {
+    return value !== null && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function jsonField(value) {
+    if (value === null) return "";
+    if (typeof value === "object") fail("SHAPE");
+    if (typeof value === "number") {
+      if (!Number.isFinite(value) || (Number.isInteger(value) && !Number.isSafeInteger(value))) {
+        fail("SHAPE");
+      }
+    }
+    return checkField(String(value));
+  }
+
+  function parseJson(text) {
+    let records;
+    try {
+      records = JSON.parse(text);
+    } catch {
+      fail("JSON");
+    }
+
+    if (isRecord(records)) {
+      const values = Object.values(records);
+      if (values.length !== 1 || !Array.isArray(values[0])) fail("SHAPE");
+      records = values[0];
+    }
+    if (!Array.isArray(records)) fail("SHAPE");
+    if (!records.length) fail("EMPTY");
+    if (records.length > maxRows) fail("ROWS");
+
+    const keys = new Set();
+    for (const record of records) {
+      if (!isRecord(record)) fail("SHAPE");
+      for (const key of Object.keys(record)) {
+        keys.add(key);
+        if (keys.size > maxColumns) fail("COLUMNS");
+      }
+    }
+
+    const originalKeys = [...keys];
+    const headers = checkHeaders(originalKeys);
+    const rows = records.map((record) =>
+      originalKeys.map((key) => Object.hasOwn(record, key) ? jsonField(record[key]) : "")
+    );
+    return { headers, rows };
+  }
+
+  globalThis.parseCatalog = function parseCatalog(text) {
+    if (typeof text !== "string") fail("SHAPE");
+    if (text.length > maxBytes || new TextEncoder().encode(text).length > maxBytes) fail("SIZE");
+
+    const source = text.startsWith("\uFEFF") ? text.slice(1) : text;
+    const first = source.trimStart()[0];
+    if (!first) fail("EMPTY");
+    return first === "[" || first === "{" ? parseJson(source) : parseCsv(source);
+  };
+})();
+
+'use strict';
+const fields=['id','model','size','price','currency','url'];
+const aliases=[
+ ['id','sku','itemid','productid','code','код','артикул','ідентифікатор','идентификатор'],
+ ['model','модель','name','title','назва','название','наименование','product','товар','productname'],
+ ['capacity','storagecapacity','volume','size','storage','обсяг','ємність','объем','обєм','обсяггб','gb','capacitygb','память','памятьгб'],
+ ['price','cost','ціна','цена','вартість','стоимость','amount'],
+ ['currency','валюта','currencycode','curr','ccy'],
+ ['url','link','href','посилання','ссылка','producturl']
+];
+function guess(headers){
+ const keys=headers.map(h=>h.toLowerCase().replace(/[^\p{L}\p{N}]/gu,''));
+ return aliases.map(list=>list.map(a=>keys.indexOf(a)).find(i=>i>=0)??-1);
+}
+function safeLink(s){
+ if(!/^https?:\/\//i.test(s)||/[\s\\\x00-\x1f\x7f]/.test(s))return '';
+ try{const u=new URL(s);return u.username||u.password?'':u.href}catch{return ''}
+}
+function capacity(s){
+ const m=s.match(/^(\d{1,12})(?:[.,](\d{1,6}))?\s*(TB|ТБ|GB|ГБ|MB|МБ|ML|МЛ|L|Л|KG|КГ|G|Г)?$/iu);
+ if(!m)return null;
+ const unit=(m[3]||'GB').toUpperCase();
+ const [kind,power]=/^(TB|ТБ)$/.test(unit)?['storage',6]:/^(GB|ГБ)$/.test(unit)?['storage',3]:/^(MB|МБ)$/.test(unit)?['storage',0]:/^(ML|МЛ|L|Л)$/.test(unit)?['liquid',unit.length===1?3:0]:['mass',unit.length===1?0:3];
+ const n=BigInt(m[1]+(m[2]||'').padEnd(6,'0'))*10n**BigInt(power);
+ return n?kind+n:null;
+}
+function prepare(input,map){
+ const seen=new Map(), ids=new Map(), rows=[];
+ for(const raw of input.rows){
+  const values=map.map(i=>i<0?'':raw[i].trim());
+  const [id,model,size,price,currency,url]=values;
+  const key=model.normalize('NFKC').toLowerCase().replace(/[\s‐‑–-]+/gu,' ').trim();
+  const cap=size?capacity(size):'';
+  const signature=JSON.stringify([id,key||model,cap??size,price,currency,url]);
+  if(seen.has(signature)){seen.get(signature).count++;continue}
+  const row={id,model,size,price,currency,url,values,key,cap,count:1,
+    issue:!key?'noModel':cap===null?'badSize':null};
+  if(id){
+   if(ids.has(id)){ids.get(id).issue='idConflict';row.issue='idConflict'}
+   else ids.set(id,row);
+  }
+  seen.set(signature,row);rows.push(row);
+ }
+ return rows;
+}
+function compare(a,b){
+ const result=[],groups=new Map();
+ for(const [side,rows] of [a,b].entries()){
+  for(const r of rows){
+   if(!groups.has(r.key))groups.set(r.key,[[],[]]);
+   groups.get(r.key)[side].push(r);
+  }
+ }
+ function single(r,side,reason){
+  result.push({a:side?null:r,b:side?r:null,status:reason?'check':side?'onlyB':'onlyA',reason});
+ }
+ for(const pair of groups.values()){
+  const sizes=new Map();
+  for(const [side,rows] of pair.entries())for(const r of rows){
+   if(!sizes.has(r.cap))sizes.set(r.cap,[[],[]]);
+   sizes.get(r.cap)[side].push(r);
+  }
+  for(const [cap,parts] of sizes){
+   const [x,y]=parts;
+   const ambiguous=x.length>1||y.length>1;
+   const absentSize=!cap&&sizes.size>1;
+   if(x.length===1&&y.length===1&&!x[0].issue&&!y[0].issue&&!absentSize){
+    result.push({a:x[0],b:y[0],status:'match',reason:cap?'same':'modelOnly'});continue;
+   }
+   for(const [side,rows] of parts.entries())for(const r of rows){
+    const opposite=pair[1-side].length;
+    single(r,side,r.issue||(ambiguous?'multiple':absentSize?'noSize':parts[1-side].length?'peerIssue':opposite?'different':null));
+   }
+  }
+ }
+ return result;
+}
+function csvField(value){
+ let s=String(value??'').replace(/\x00/g,'');
+ if(/^[\s\p{C}]*[=+@\-＝＋＠－]|^[\t\r\n]/u.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';
+}
+function exportText(rows,translate){
+ const columns=['status','reason',...['A','B'].flatMap(side=>[...fields,'count'].map(k=>side+'_'+k))];
+ const values=r=>r?[...r.values.slice(0,5),safeLink(r.url),r.count]:Array(7).fill('');
+ const records=rows.map(r=>[translate(r.status),r.reason?translate(r.reason):'',...values(r.a),...values(r.b)]);
+ return '\ufeff'+[columns,...records].map(row=>row.map(csvField).join(';')).join('\r\n')+'\r\n';
+}
+// Preserve the two structured exports used by the original comparison.
+function readInput(text){
+ try{return parseCatalog(text)}catch(error){
+  if(error.message!=='SHAPE'||!text.trimStart().startsWith('{'))throw error;
+  const data=JSON.parse(text);
+  const offers=Array.isArray(data.offers), list=offers?data.offers:data.itemSummaries;
+  if(!Array.isArray(list)||!list.length)throw error;
+  if(list.length>10000)throw Error('ROWS');
+  const scalar=x=>{
+   if(x==null)return '';
+   if(typeof x==='object'||(typeof x==='number'&&(!Number.isFinite(x)||(Number.isInteger(x)&&!Number.isSafeInteger(x)))))throw error;
+   if(String(x).length>4096)throw Error('FIELD');
+   return String(x).trim();
+  };
+  const rows=list.map(r=>{
+   if(!r||Array.isArray(r)||typeof r!=='object')throw error;
+   if(offers?!Array.isArray(r.parameters):!r.localizedAspects||typeof r.localizedAspects!=='object'||Array.isArray(r.localizedAspects))throw error;
+   const attr=name=>{
+    const v=offers?r.parameters.find(x=>x?.name===name)?.values:r.localizedAspects[name];
+    if(Array.isArray(v)&&v.length>1)throw error;
+    return scalar(Array.isArray(v)?v[0]:v);
+   };
+   const brand=attr(offers?'Marka':'Brand'),model=attr('Model');
+   const price=r.price??r.sellingMode?.price;
+   const amount=price&&typeof price==='object'?price.amount??price.value:price;
+   if(typeof price==='object'&&price!==null&&amount==null)throw error;
+   return [scalar(offers?r.id:r.itemId),model?scalar(brand+' '+model):scalar(r.name??r.title),
+    attr(offers?'Pojemność':'Storage Capacity'),scalar(amount),scalar(price?.currency??r.currency),scalar(r.url??r.itemWebUrl)];
+  });
+  return {headers:[...fields],rows};
+ }
+}
+
+const words={
+title:['Звірка каталогів','Catalog comparison','Сверка каталогов'],
+intro:['Додайте два файли або вставте дані. Звірка працює у браузері, без завантаження на сервер і без збору цін із сайтів.','Open two files or paste your data. Everything runs in your browser. No uploads or live price collection.','Выберите два файла или вставьте данные. Сверка работает в браузере, без отправки на сервер и сбора цен с сайтов.'],
+source:['Каталог','Catalog','Каталог'],open:['Вибрати файл','Choose file','Выбрать файл'],
+paste:['Вставте CSV або JSON','Paste CSV or JSON','Вставьте CSV или JSON'],
+run:['Звірити каталоги','Compare catalogs','Сверить каталоги'],example:['Спробувати приклад','Load example','Загрузить пример'],
+reset:['Очистити все','Clear all','Очистить всё'],guide:['Формати й правила звірки','Formats and matching rules','Форматы и правила сверки'],
+formats:['До 2 МіБ, 10 000 рядків і 64 колонок на файл. UTF-8. CSV із заголовками й роздільником кома, крапка з комою або табуляція. JSON — масив простих об’єктів. Також читаємо offers із parameters та itemSummaries із localizedAspects. Довгі ID передавайте як текст.','Up to 2 MiB, 10,000 rows and 64 columns per file. UTF-8 CSV with headers and comma, semicolon or tab separators. For JSON, use an array of flat objects. We also read offers with parameters and itemSummaries with localizedAspects. Keep long IDs as strings.','До 2 МиБ, 10 000 строк и 64 колонок на файл. UTF-8. CSV с заголовками, разделитель — запятая, точка с запятой или табуляция. JSON — массив плоских объектов. Также читаем offers с parameters и itemSummaries с localizedAspects. Длинные ID указывайте строкой.'],
+rules:['Виберіть модель або назву в обох каталогах. Ігноруємо регістр, зайві пробіли й замінюємо дефіси пробілами. Обсяг порівнюємо окремо. 1 TB = 1000 GB, число без одиниці означає GB. Також розуміємо MB, л, мл, кг і г. Без обсягу в обох джерелах порівнюємо лише назви. Ціни показуємо без конвертації.','Map a model or name in each catalog. We ignore case and extra spaces and treat hyphens as spaces. Capacity is compared separately. 1 TB = 1000 GB. Bare numbers mean GB. MB, L, mL, kg and g also work. If neither side has a capacity, we compare names only. Prices are shown without conversion.','Выберите модель или название в обоих каталогах. Регистр и лишние пробелы не учитываем, дефисы заменяем пробелами. Объём сравниваем отдельно. 1 TB = 1000 GB, число без единицы означает GB. Поддерживаем MB, л, мл, кг и г. Если объёма нет в обоих источниках, сравниваем только названия. Цены без конвертации.'],
+privacy:['Однакові після нормалізації поля в межах каталогу згортаємо в один запис із кількістю повторень. Різні записи з одним ID залишаємо на перевірку. CSV містить усі відфільтровані рядки, включно з іншими сторінками. Для Excel використайте UTF-8 і роздільник «;». Для ID оберіть формат «Текст», щоб зберегти початкові нулі.','Identical normalized values within each catalog are counted once with their frequency. Different entries sharing an ID are flagged. CSV includes all filtered pages. Import in Excel as UTF-8 with a semicolon delimiter. Set ID columns to Text to keep leading zeros.','Одинаковые после нормализации поля в одном каталоге сводим в одну запись с количеством повторений. Разные записи с одним ID оставляем на проверку. CSV включает все отфильтрованные страницы. В Excel выберите UTF-8 и разделитель «;». Для ID выберите формат «Текст», чтобы сохранить начальные нули.'],
+id:['ID','ID','ID'],model:['Модель / назва *','Model / name *','Модель / имя *'],size:['Обсяг','Capacity','Объём'],price:['Ціна','Price','Цена'],currency:['Валюта','Currency','Валюта'],url:['Посилання','Link','Ссылка'],
+results:['Результати','Results','Результаты'],save:['Зберегти CSV ↓','Download CSV ↓','Скачать CSV ↓'],status:['Статус','Status','Статус'],
+all:['Усі','All','Все'],match:['Збіги','Matched','Совпадения'],check:['Перевірити','Review','Проверить'],onlyA:['Лише A','Only A','Только A'],onlyB:['Лише B','Only B','Только B'],
+search:['Назва або ID','Name or ID','Название или ID'],same:['Модель і обсяг','Model and capacity','Модель и объём'],modelOnly:['Лише за назвою','Name only','Только по названию'],
+multiple:['Кілька варіантів','Multiple candidates','Несколько вариантов'],noModel:['Немає назви','Missing name','Нет названия'],badSize:['Невідомий обсяг','Invalid capacity','Неизвестный объём'],noSize:['Бракує обсягу','Missing capacity','Нет объёма'],different:['Обсяг різний або відсутній','Different or missing capacity','Объём отличается или отсутствует'],idConflict:['Різні записи з одним ID','Conflicting ID','Разные записи с одним ID'],peerIssue:['Спірна пара','Ambiguous counterpart','Спорная пара'],
+rows:['Рядків','Rows','Строк'],dupes:['Згорнуто повторів','Duplicates collapsed','Свёрнуто повторов'],blocked:['Посилання відхилено','Link excluded','Ссылка отклонена'],busy:['Читаємо файл…','Reading file…','Читаем файл…'],
+confirm:['Замінити поточні дані прикладом?','Replace your data with the example?','Заменить текущие данные примером?'],
+mapping:['Виберіть модель і використайте кожну колонку лише раз.','Choose a model and use each column at most once.','Выберите модель и используйте каждую колонку только один раз.'],
+EMPTY:['Додайте хоча б один запис.','Add at least one record.','Добавьте хотя бы одну запись.'],
+SIZE:['Перевищено 2 МіБ.','File exceeds 2 MiB.','Превышено 2 МиБ.'],ROWS:['Максимум 10 000 рядків.','Maximum 10,000 rows.','Максимум 10 000 строк.'],COLUMNS:['Максимум 64 колонки.','Maximum 64 columns.','Максимум 64 колонки.'],FIELD:['Поле довше за 4096 символів.','Field exceeds 4096 characters.','Поле длиннее 4096 символов.'],
+JSON:['Перевірте синтаксис JSON.','Check JSON syntax.','Проверьте синтаксис JSON.'],CSV:['Перевірте лапки та кількість полів у рядках CSV.','Check CSV quoting and column counts.','Проверьте кавычки и количество полей в CSV.'],HEADER:['Потрібні непорожні унікальні заголовки.','Use unique nonempty headers.','Нужны уникальные непустые заголовки.'],
+SHAPE:['Потрібен масив простих об’єктів JSON. Довгі числа візьміть у лапки.','Use an array of flat JSON objects. Quote large numbers.','Нужен массив плоских объектов JSON. Длинные числа возьмите в кавычки.'],
+READ:['Не вдалося прочитати. Виберіть CSV або JSON у UTF-8.','Cannot read file. Choose UTF-8 CSV or JSON.','Не удалось прочитать. Выберите CSV или JSON в UTF-8.']
+};
+
+(()=>{
+const $=s=>document.querySelector(s);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n};
+const langs=['uk','en','ru'], query=new URL(location.href);
+let lang=Math.max(0,langs.indexOf(query.searchParams.get('lang')));
+const t=k=>words[k]?.[lang]||'';
+const examples=[
+'id;model;capacity;price;currency;url\nA1;Nova One;1 TB;95;EUR;\nA1;Nova One;1 TB;95;EUR;\nA2;Orion S;256 GB;49;EUR;\nA3;Luma X;512 GB;68;EUR;',
+JSON.stringify([{sku:'B7',name:'NOVA-One',size:'1000 GB',cost:89,ccy:'EUR'},{sku:'B8',name:'Orion S',size:'128 GB',cost:36,ccy:'EUR'},{sku:'B9',name:'Terra',size:'2 TB',cost:156,ccy:'EUR'}],null,2)
+];
+$('#csv').textContent=examples[0];$('#json').textContent=examples[1];
+let output=[],visible=[],filter='all',page=0,counts='',batch=40;
+const sources=['A','B'].map(letter=>{
+ const panel=$('#source').content.firstElementChild.cloneNode(true);
+ $('.inputs').append(panel);
+ panel.querySelector('.letter').textContent=letter;
+ const area=panel.querySelector('textarea'),file=panel.querySelector('input');
+ const s={panel,area,file,letter,seq:0,map:[],data:null,issue:'',name:''};
+ area.id='text'+letter;file.id='file'+letter;
+ area.oninput=()=>{s.seq++;s.name='';file.value='';load(s)};
+ file.onchange=async()=>{
+  const f=file.files[0];if(!f)return;
+  const token=++s.seq;
+  area.value='';s.name=f.name;s.map=[];s.data=null;s.issue='busy';file.value='';
+  invalidate();mapping(s);
+  if(f.size>2097152){s.issue='SIZE';mapping(s);return}
+  try{
+   const text=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer());
+   if(token!==s.seq)return;
+   area.value=text;load(s);
+  }catch{if(token===s.seq){s.issue='READ';mapping(s)}}
+ };
+ return s;
+});
+function invalidate(){
+ output=[];visible=[];$('#results').hidden=true;$('tbody').replaceChildren();$('#error').textContent='';
+}
+function load(s){
+ invalidate();s.issue='';s.data=null;
+ try{
+  const text=s.area.value;
+  if(/\.json$/i.test(s.name)&&text.trim()&&!['{','['].includes(text.trimStart()[0]))throw Error('JSON');
+  if(text.includes('\0'))throw Error('READ');
+  const previous=s.headers;
+  s.data=readInput(text);
+  s.headers=JSON.stringify(s.data.headers);
+  if(!s.map.length||s.headers!==previous)s.map=guess(s.data.headers);
+ }catch(e){s.issue=Object.hasOwn(words,e.message)?e.message:'READ'}
+ mapping(s);
+}
+function mapping(s){
+ const status=s.panel.querySelector('.status'),box=s.panel.querySelector('.map');
+ box.replaceChildren();
+ status.classList.toggle('error',!!s.issue&&s.issue!=='busy');
+ status.textContent=[s.name,s.issue?t(s.issue):s.data?t('rows')+' · '+s.data.rows.length:'CSV / JSON  ·  UTF-8  ·  ≤ 2 MiB'].filter(Boolean).join('   ·   ');
+ if(!s.data)return;
+ fields.forEach((key,i)=>{
+  const label=el('label',t(key)),sel=el('select');
+  sel.id=s.letter+'-'+key;
+  sel.add(new Option('—','-1'));
+  s.data.headers.forEach((h,n)=>sel.add(new Option(h,String(n))));
+  sel.value=String(s.map[i]);sel.onchange=()=>{s.map[i]=+sel.value;invalidate()};
+  label.append(sel);box.append(label);
+ });
+}
+function translate(){
+ document.documentElement.lang=langs[lang];$('#language').value=langs[lang];
+ document.title=t('title')+' · '+(lang===1?'Kadrolad':'Кадролад');
+ $('meta[name=description]').content=t('intro');
+ document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
+ for(const s of sources){
+  s.area.placeholder=t('paste')+'\nid,model,capacity,price';
+  s.area.setAttribute('aria-label',t('paste')+' '+s.letter);
+  s.file.setAttribute('aria-label',t('open')+' '+s.letter);
+  mapping(s);
+ }
+ $('#error').textContent='';
+ $('#search').placeholder=t('search');$('#search').setAttribute('aria-label',t('search'));
+ if(output.length)render();
+}
+$('#language').onchange=e=>{
+ lang=langs.indexOf(e.target.value);
+ query.searchParams.set('lang',langs[lang]);
+ try{history.replaceState(null,'',query)}catch{}
+ translate();
+ document.dispatchEvent(new CustomEvent('match-language',{detail:langs[lang]}));
+};
+function reset(){
+ invalidate();
+ for(const s of sources){
+  s.seq++;s.area.value='';s.file.value='';s.name='';s.issue='';s.data=null;s.map=[];mapping(s);
+ }
+ $('#search').value='';$('#totals').textContent='';$('.tabs').replaceChildren();$('#range').textContent='';
+}
+$('#reset').onclick=reset;
+window.addEventListener('pagehide',reset);
+$('#example').onclick=()=>{
+ if(sources.some(s=>s.area.value||s.name)&&!confirm(t('confirm')))return;
+ reset();sources.forEach((s,i)=>{s.area.value=examples[i];load(s)});run();
+};
+function run(){
+ invalidate();
+ for(const s of sources){
+  const used=s.map.filter(n=>n>=0);
+  if(!s.data||s.map[1]<0||new Set(used).size!==used.length){
+   $('#error').textContent=s.letter+' · '+t(s.issue||(!s.data?'EMPTY':'mapping'));
+   const target=s.data?s.panel.querySelector('#'+s.letter+'-model'):s.area;
+   target.focus({preventScroll:true});$('#error').scrollIntoView({block:'center'});return;
+  }
+ }
+ const rows=sources.map(s=>prepare(s.data,s.map));
+ output=compare(...rows);
+ counts=sources.map((s,i)=>[s.letter,s.data.rows.length,s.data.rows.length-rows[i].length]);
+ filter='all';page=0;$('#search').value='';$('#results').hidden=false;render();
+ $('#results').scrollIntoView({block:'start'});
+}
+$('#run').onclick=run;
+function cell(r,side){
+ const td=el('td');td.dataset.side=side;
+ if(!r){td.textContent='—';return td}
+ const href=safeLink(r.url);
+ const name=el(href?'a':'span',r.model||'—');
+ if(href){name.href=href;name.rel='noopener noreferrer nofollow';name.target='_blank'}
+ const title=el('strong');title.append(name);td.append(title);
+ td.append(el('small',[r.id?'ID '+r.id:'',r.size,r.count>1?'×'+r.count:''].filter(Boolean).join(' · ')));
+ if(r.price||r.currency)td.append(el('b',[r.price,r.currency].join(' ')));
+ if(r.url&&!href)td.append(el('small',t('blocked'),'error'));
+ return td;
+}
+function render(){
+ const q=$('#search').value.toLowerCase().trim();
+ const found=q?output.filter(row=>[row.a,row.b].some(r=>r&&(r.model.toLowerCase().includes(q)||r.id.toLowerCase().includes(q)))):output;
+ const tabs=$('.tabs');tabs.replaceChildren();
+ for(const key of ['all','match','check','onlyA','onlyB']){
+  const n=key==='all'?found.length:found.filter(r=>r.status===key).length;
+  const btn=el('button',t(key)+'  '+n);btn.dataset.filter=key;
+  btn.setAttribute('aria-pressed',key===filter);
+  btn.onclick=()=>{filter=key;page=0;render()};tabs.append(btn);
+ }
+ visible=filter==='all'?found:found.filter(r=>r.status===filter);
+ $('#totals').textContent=t('rows')+' · '+counts.map(([s,n])=>s+' '+n).join(' / ')+'     ·     '+t('dupes')+' · '+counts.map(([s,,n])=>s+' '+n).join(' / ');
+ const body=$('tbody');body.replaceChildren();
+ const start=page*batch;
+ for(const r of visible.slice(start,start+batch)){
+  const tr=el('tr'),status=el('td');
+  status.append(el('span',t(r.status),'pill '+r.status),el('small',t(r.reason)));
+  tr.append(cell(r.a,'A'),cell(r.b,'B'),status);body.append(tr);
+ }
+ $('#range').textContent=visible.length?(start+1)+'–'+Math.min(start+batch,visible.length)+' / '+visible.length:'0 / 0';
+ $('#prev').disabled=page===0;$('#next').disabled=start+batch>=visible.length;
+ $('#save').disabled=!visible.length;
+}
+$('#search').oninput=()=>{page=0;render()};
+for(const [sel,delta] of [['#prev',-1],['#next',1]])$(sel).onclick=()=>{page+=delta;render();$('#results').scrollIntoView()};
+$('#save').onclick=()=>{
+ if(!visible.length)return;
+ const link=el('a');link.download='kadrolad-'+filter+'.csv';
+ const url=URL.createObjectURL(new Blob([exportText(visible,t)],{type:'text/csv;charset=utf-8'}));
+ link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+translate();
+})();
+
+</script></body></html>
