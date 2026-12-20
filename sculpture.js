@@ -38,9 +38,9 @@
      float gloss=pow(max(0.,dot(R,normalize(vec3(-.85,.6,.17)))),14.);
      float band=pow(1.-abs(dot(R,normalize(vec3(.25,1.,-.5)))),6.);
      float back=pow(max(0.,dot(R,normalize(vec3(.93,.1,-.2)))),5.);
-     vec3 color=mix(vec3(.018,.04,.27),vec3(.122,.245,1.),smoothstep(.10,.84,x));
-     color+=vec3(.23,.29,.45)*pow(x,8.);
-     color+=vec3(.62,.83,.96)*gloss+vec3(.21,.24,.39)*band+vec3(.48,.52,.82)*back;
+     vec3 color=mix(vec3(.008,.125,.18),vec3(.32,.94,.77),smoothstep(.10,.84,x));
+     color+=vec3(.38,.24,.23)*pow(x,8.);
+     color+=vec3(.66,.92,.88)*gloss+vec3(.16,.24,.26)*band+vec3(1.,.35,.17)*back;
      color+=.28*pow(1.-max(0.,n.z),3.);
      color*=.49+.51*smoothstep(-1.42,1.25,z);
      color*=.72+.28*smoothstep(-1.,-.15,cos(stripe));

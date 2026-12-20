@@ -1,8 +1,8 @@
 (()=>{
 const $=s=>document.querySelector(s),{works,href}=window.gallery;
 const copy=[
-['Владислав','Роботи','Про мене','Портфоліо','Створюю сайти й ботів, автоматизую звіти в Excel та Google Sheets. Ще монтую короткі відео.','Нагору ↑','Привіт, я Владислав. Допомагаю невеликим командам приймати замовлення, вести облік і бачити, що продається найкраще. Для цього роблю сайти, боти й таблиці.','Також монтую ролики для соцмереж, від короткої реклами до відеоуроків.','Сітка','Список','Зупинити рух','Закрити','Відновити рух'],
-['Vladyslav','Work','About me','Portfolio','I build websites and bots, automate reports in Excel and Google Sheets, and edit short videos.','Back to top ↑','Hi, I’m Vladyslav. I build websites, bots and spreadsheets that help small teams take orders, keep records and see what sells best.','I also edit videos for social media, from short ads to tutorials.','Grid','List','Pause motion','Close','Resume motion']];
+['Кадролад','Роботи','Про нас','Портфоліо','Створюємо сайти й Telegram-ботів, автоматизуємо звіти в Excel і Google Sheets. Монтуємо короткі відео для соцмереж.','Нагору ↑','Ми в Кадроладі поєднуємо розробку, автоматизацію й монтаж. Наприклад, для запуску курсу можемо змонтувати коротке відео, зробити сторінку запису й зібрати заявки в одній таблиці.','Беремося й за окремі завдання. Якщо звіт забирає пів ранку, допоможемо автоматизувати його в Excel або Google Sheets.','Сітка','Список','Зупинити рух','Закрити','Відновити рух'],
+['Kadrolad','Work','About us','Portfolio','We build websites and Telegram bots, automate reports in Excel and Google Sheets, and edit short videos for social media.','Back to top ↑','At Kadrolad, we bring development, automation and video editing together. For a course launch, we can edit a short trailer, build a sign-up page and collect registrations in one spreadsheet.','We also take on individual tasks. If a report takes up half your morning, we can help automate it in Excel or Google Sheets.','Grid','List','Pause motion','Close','Resume motion']];
 const filters={all:['Усі','All'],web:['Сайти','Websites'],bots:['Боти','Bots'],data:['Таблиці й CRM','Sheets & CRM'],video:['Відео','Video']};
 const params=new URLSearchParams(location.search);
 let lang=params.get('lang')==='en'?'en':'uk',layout=params.get('layout')==='list'?'list':'grid';
@@ -23,6 +23,10 @@ function draw(){
  const i=+(lang==='en'),t=copy[i];
  document.documentElement.lang=lang;
  document.title=t[0]+' — '+t[3];
+ $('meta[name="description"]').content=t[4];
+ $('meta[property="og:description"]').content=t[4];
+ $('meta[property="og:title"]').content=document.title;
+ $('meta[property="og:site_name"]').content=t[0];
  document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t[n.dataset.i]);
  $('#lang span').textContent=i?'UA':'EN';
  $('#lang').ariaLabel=i?'Українською':'English';

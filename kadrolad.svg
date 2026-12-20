@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 400 400">
+<title>Кадролад</title>
+<rect width="400" height="400" fill="#11182C"/>
+<path fill="#66F4CF" d="M85 98Q85 88 95 88H137Q147 88 147 98V175L222 93Q227 88 235 88H295Q304 88 298 96L203 197L300 304Q307 312 297 312H232Q225 312 221 307L155 231H85Z"/>
+<rect fill="#66F4CF" x="85" y="250" width="62" height="62" rx="10"/>
+<path fill="#FF855D" d="M259 165Q259 156 267 161L326 194Q334 199 326 204L267 237Q259 242 259 233Z"/>
+</svg>
