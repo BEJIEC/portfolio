@@ -1,20 +1,20 @@
 (()=>{
 const $=s=>document.querySelector(s),{works,href}=window.gallery;
 const copy=[
-['Кадролад','Роботи','Про нас','Портфоліо','Створюємо сайти й Telegram-ботів, автоматизуємо звіти в Excel і Google Sheets. Монтуємо короткі відео для соцмереж.','Нагору ↑','Ми в Кадроладі поєднуємо розробку, автоматизацію й монтаж. Наприклад, для запуску курсу можемо змонтувати коротке відео, зробити сторінку запису й зібрати заявки в одній таблиці.','Беремося й за окремі завдання. Якщо звіт забирає пів ранку, допоможемо автоматизувати його в Excel або Google Sheets.','Сітка','Список','Зупинити рух','Закрити','Відновити рух'],
-['Kadrolad','Work','About us','Portfolio','We build websites and Telegram bots, automate reports in Excel and Google Sheets, and edit short videos for social media.','Back to top ↑','At Kadrolad, we bring development, automation and video editing together. For a course launch, we can edit a short trailer, build a sign-up page and collect registrations in one spreadsheet.','We also take on individual tasks. If a report takes up half your morning, we can help automate it in Excel or Google Sheets.','Grid','List','Pause motion','Close','Resume motion']];
-const filters={all:['Усі','All'],web:['Сайти','Websites'],bots:['Боти','Bots'],data:['Таблиці й CRM','Sheets & CRM'],video:['Відео','Video']};
+['Кадролад','Роботи','Про нас','Портфоліо','Створюємо сайти, Telegram-ботів і міні-CRM. Автоматизуємо облік і звіти в Excel та Google Sheets.','Нагору ↑','Допомагаємо бізнесу працювати із заявками. Наприклад, для запуску курсу можемо створити сторінку запису, зібрати заявки в таблиці й налаштувати сповіщення в Telegram.','Беремося й за окремі завдання. Якщо звіт забирає пів ранку, допоможемо автоматизувати його в Excel або Google Sheets.','Сітка','Список','Зупинити рух','Закрити','Відновити рух'],
+['Kadrolad','Work','About us','Portfolio','We build websites, Telegram bots and small CRM systems. We automate reporting in Excel and Google Sheets.','Back to top ↑','We help businesses manage enquiries. For a course launch, we can build a sign-up page, collect registrations in one spreadsheet and send Telegram alerts.','We also take on individual tasks. If a report takes up half your morning, we can help automate it in Excel or Google Sheets.','Grid','List','Pause motion','Close','Resume motion']];
+const filters={all:['Усі','All'],web:['Сайти','Websites'],bots:['Боти','Bots'],data:['Таблиці й CRM','Sheets & CRM']};
 const params=new URLSearchParams(location.search);
 let lang=params.get('lang')==='en'?'en':'uk',layout=params.get('layout')==='list'?'list':'grid';
 let group=Object.hasOwn(filters,params.get('group'))?params.get('group'):'all';
-const old={'#coast':'coast','#excel':'sales','#interactive':'catalog','#reels':'coast'};
+const old={'#excel':'sales','#interactive':'catalog'};
 let target=old[location.hash]||location.hash.slice(6);
 if(old[location.hash])group=location.hash==='#interactive'?'all':works.find(w=>w.id===target)?.group||'all';
 const arrow='<svg class="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
 function cover(w){
  if(w.id==='catalog')return '<img src="catalog-colombia.svg" alt=""><img src="catalog-brazil.svg" alt="">';
  if(w.id==='misto')return '<i><img src="misto.png" alt=""></i>';
- return '<img '+(w.id==='coast'?'':'loading="lazy" ')+'src="'+w.cover+'" alt="">'+(w.duration?'<b class="play"></b><small>'+w.duration+'</small>':'');
+ return '<img loading="lazy" src="'+w.cover+'" alt="">';
 }
 const motion=$('#motion');
 function motionLabel(){motion.ariaLabel=copy[+(lang==='en')][motion.getAttribute('aria-pressed')==='true'?12:10]}

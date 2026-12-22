@@ -1,15 +1,12 @@
 (() => {
   const root = new URL('.', document.currentScript.src);
   const works = [];
-  function add(id,group,title,label,description,cover,file,duration) {
-    works.push({id,group,title,label,description,cover,file,duration});
+  function add(id,group,title,label,description,cover,file) {
+    works.push({id,group,title,label,description,cover,file});
   }
   add('catalog','web',['ЖАР','ZHAR'],['Крамниця кави','Coffee shop'],
     ['Якщо забули назву кави, спробуйте знайти її за смаком. Наприклад, введіть «фундук».','Forgot the name of a coffee? Try searching by tasting note, like “фундук” for hazelnut.'],
     'catalog-cover.png','catalog.html');
-  add('coast','video',['Гори чи море?','Mountains or sea?'],['Монтаж аерозйомки','Aerial edit'],
-    ['Спершу летимо вздовж гірського хребта, а за мить під нами вже розбиваються хвилі. Ми змонтували цей політ із трьох зйомок.','One moment we’re flying over a mountain ridge, the next we’re above the surf. We cut three aerial shots into a single flight.'],
-    'art-coast.jpg','coast.mp4','0:15');
   add('misto','web',['Місто','Misto'],['Афіша Києва','Kyiv event guide'],
     ['Куди піти в Києві? Зібрали події в афішу, яку зручно гортати з телефона.','Looking for a night out in Kyiv? We built an event guide you can browse on your phone.'],
     'misto.png','misto.html');
@@ -22,9 +19,6 @@
   add('cleaning','web',['Ясно','Yasno'],['Калькулятор прибирання','Cleaning calculator'],
     ['Скільки коштує прибрати 65 м²? Додайте миття вікон, щоб побачити різницю в ціні.','How much does it cost to clean a 65 m² flat? Add window cleaning to see the difference.'],
     'cleaning-cover.png','cleaning.html');
-  add('find-me','video',['Знайди мене за 3 секунди','Find me in 3 seconds'],['Відеозагадка','Spot the difference'],
-    ['Лише одне зі ста каченят в окулярах. Даємо три секунди на пошук і ще одну спробу після перемотки.','Only one of a hundred ducks wears sunglasses. You get three seconds to find it and another chance after the rewind.'],
-    'find-me.jpg','find-me.mp4','0:15');
   add('leads','data',['Вхідні заявки','Incoming leads'],['Міні-CRM','Mini CRM'],
     ['Ми позначили повторні звернення й залишили обидва записи в журналі. У другій заявці може бути уточнення.','We flagged repeat requests and kept both entries. The second one might include a correction.'],
     'leads-cover.png','leads.html');
@@ -37,14 +31,11 @@
   add('stock','data',['Запаси кав’ярень','Coffee shop inventory'],['План закупівель в Excel','Excel purchasing plan'],
     ['Десяти літрів молока в одній кав’ярні вистачить на кілька днів, в іншій — до вечора. Тому ми розділили закупівлі за точками.','Ten litres of milk can last days in one café and barely a day in another. We split the reorder plan by location.'],
     'stock-cover.png','stock-inventory-reorder.xlsx');
-  add('espresso-lesson','video',['Еспресо','Espresso'],['Відеоурок','Video lesson'],
-    ['Короткий урок про еспресо. Його можна дивитися без звуку.','A short espresso lesson you can follow with the sound off.'],
-    'art-espresso-lesson.jpg','espresso-lesson.mp4','0:16');
   add('match','data',['Звірка каталогів','Catalog comparison'],['Порівняння CSV і JSON','Compare CSV and JSON'],
     ['Зіставте два прайси за моделлю й обсягом. Збіги та спірні позиції можна зберегти окремо.','Match two price lists by model and capacity. Save matched items and rows that need review separately.'],
     'match-cover.png','match.html');
   function href(item, group='all', lang='uk', layout='grid') {
-    const viewer = /\.(mp4|xlsx)$/.test(item.file);
+    const viewer = /\.xlsx$/.test(item.file);
     const url = new URL(viewer ? 'view.html' : item.file, root);
     if (viewer) url.searchParams.set('id',item.id);
     url.searchParams.set('group',group);
@@ -54,14 +45,26 @@
   }
   window.gallery = {works, href};
   const host = document.getElementById('portfolio-nav');
-  if (!host) return;
+  // Old bookmarks resolve directly to their files, outside the work list.
+  const legacy = new Set(['coast','find-me','espresso-lesson']);
+  function openLegacy() {
+    const hash = location.hash.slice(1).replace(/^work-/, '');
+    const id = host ? new URLSearchParams(location.search).get('id') : hash==='reels' ? 'coast' : hash;
+    if ((!host || !host.dataset.work) && legacy.has(id)) {
+      location.replace(new URL(id+'.mp4',root));
+      return true;
+    }
+    return false;
+  }
+  if (!host) window.addEventListener('hashchange',openLegacy);
+  if (openLegacy() || !host) return;
   const params = new URLSearchParams(location.search);
   const lang = params.get('lang')==='en' ? 'en' : 'uk';
   const i = +(lang==='en');
   const layout = params.get('layout')==='list' ? 'list' : 'grid';
   const viewer = !host.dataset.work;
   const current = works.find(w=>w.id===(host.dataset.work || params.get('id')));
-  if (!current || (viewer && !/\.(mp4|xlsx)$/.test(current.file))) {
+  if (!current || (viewer && !/\.xlsx$/.test(current.file))) {
     location.replace(new URL('index.html?lang='+lang,root));
     return;
   }
@@ -141,17 +144,9 @@
   const el = selector => document.querySelector(selector);
   el('h1').textContent = current.title[i];
   el('p').textContent = current.description[i];
-  el('strong').textContent = current.label[i] + (current.duration?'  ·  '+current.duration:'');
+  el('strong').textContent = current.label[i];
   const link = el('main a');
   link.href = current.file;
-  if (current.duration) {
-    const video = el('video');
-    video.hidden = false;
-    video.poster = current.cover;
-    video.src = current.file;
-    video.setAttribute('aria-label',current.title[i]);
-    link.textContent = i?'Open video ↗':'Відкрити відео ↗';
-  } else {
     el('button').hidden = false;
     el('button').ariaLabel = i?'Enlarge preview':'Збільшити зображення';
     el('img').src = current.cover;
@@ -163,5 +158,4 @@
     };
     link.download = '';
     link.textContent = i?'Download Excel ↓':'Завантажити Excel ↓';
-  }
 })();
