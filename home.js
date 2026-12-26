@@ -12,9 +12,7 @@ const copy=[
     "Беру відповідальність за результат і доводжу погоджене до кінця. Свої помилки виправляю за власний рахунок.",
     "Сітка",
     "Список",
-    "Зупинити рух",
     "Закрити",
-    "Відновити рух",
     "Обговорити проєкт"
   ],
   [
@@ -28,9 +26,7 @@ const copy=[
     "I take responsibility for delivering what we agree on and fix any mistakes I make at my own expense.",
     "Grid",
     "List",
-    "Pause motion",
     "Close",
-    "Resume motion",
     "Discuss a project"
   ]
 ];
@@ -47,9 +43,6 @@ function cover(w){
  if(w.id==='misto')return '<i><img src="misto.png" alt=""></i>';
  return '<img loading="lazy" src="'+w.cover+'" alt="">';
 }
-const motion=$('#motion');
-function motionLabel(){motion.ariaLabel=copy[+(lang==='en')][motion.getAttribute('aria-pressed')==='true'?12:10]}
-new MutationObserver(motionLabel).observe(motion,{attributes:true,attributeFilter:['aria-pressed']});
 function draw(){
  const i=+(lang==='en'),t=copy[i];
  document.documentElement.lang=lang;
@@ -62,8 +55,7 @@ function draw(){
  $('#lang span').textContent=i?'UA':'EN';
  $('#lang').ariaLabel=i?'Українською':'English';
  $('.brand').href='index.html'+(i?'?lang=en':'');
- $('dialog button').ariaLabel=t[11];
- motionLabel();
+ $('dialog button').ariaLabel=t[10];
  for(const [j,mode] of ['grid','list'].entries()){
    const button=$('#layout-'+mode);
    button.setAttribute('aria-pressed',mode===layout);button.ariaLabel=t[8+j];
