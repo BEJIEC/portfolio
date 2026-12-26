@@ -101,3 +101,5 @@ h1{font-size:min(15.5vw,86px);margin-bottom:14px}
 }
 @media(max-width:370px){#lang svg{display:none}header{gap:12px}.brand{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.cover img{transition:none}}
+
+.discuss{display:inline-block;color:#66f4cf;margin-top:1rem;text-decoration:underline;text-underline-offset:.25em}

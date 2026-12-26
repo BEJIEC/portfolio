@@ -6,30 +6,32 @@ const copy=[
     "Роботи",
     "Про мене",
     "Портфоліо",
-    "Я Владислав, фронтенд-розробник із 8 роками досвіду. Працюю з React і TypeScript. Розробляю вебзастосунки та інтерфейси, підключаю API й допомагаю розвивати наявні продукти.",
+    "Я фронтенд-розробник із 8 роками досвіду. Працюю з React і TypeScript. Відкритий до разових задач і тривалої співпраці.",
     "Нагору ↑",
-    "На фрилансі брався за різні проєкти — від окремих доробок до запуску з нуля. Маю досвід менеджменту проєктів. Можу самостійно уточнити вимоги, розбити роботу на етапи й довести її до релізу. Активно користуюся ШІ й легко адаптую його до різних завдань.",
-    "Відкритий до разових задач і довгострокової співпраці.",
+    "На фрилансі веду проєкти від уточнення вимог до релізу. Використовую ШІ для повсякденних задач.",
+    "Беру відповідальність за результат і доводжу погоджене до кінця. Свої помилки виправляю за власний рахунок.",
     "Сітка",
     "Список",
     "Зупинити рух",
     "Закрити",
-    "Відновити рух"
+    "Відновити рух",
+    "Обговорити проєкт"
   ],
   [
     "Vladyslav",
     "Work",
     "About me",
     "Portfolio",
-    "I'm a frontend developer with 8 years of experience. I build web applications, connect interfaces to APIs, and help improve existing products with React and TypeScript.",
+    "I’m a frontend developer with 8 years of experience. I work with React and TypeScript, from one-off fixes to ongoing projects.",
     "Back to top ↑",
-    "I've taken on a range of freelance projects, from targeted fixes to new builds. My project management experience helps me clarify requirements, scope milestones, and keep work moving through release. I use AI regularly and adapt it to the task at hand.",
-    "I'm open to focused assignments and ongoing collaboration.",
+    "I manage freelance projects from the first brief through release and use AI in my daily work.",
+    "I take responsibility for delivering what we agree on and fix any mistakes I make at my own expense.",
     "Grid",
     "List",
     "Pause motion",
     "Close",
-    "Resume motion"
+    "Resume motion",
+    "Discuss a project"
   ]
 ];
 const filters={all:['Усі','All'],web:['Сайти','Websites'],bots:['Боти','Bots'],data:['Таблиці й CRM','Sheets & CRM']};

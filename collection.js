@@ -4,10 +4,10 @@
   function add(id,group,title,label,description,cover,file) {
     works.push({id,group,title,label,description,cover,file});
   }
-  add("three-leads", "web", ["Кабінет заявок", "Lead workspace"], ["3D-воронка", "3D pipeline"], ["Виберіть заявку у воронці та змініть дату контакту. Дані змодельовані локально.", "Select a lead in the pipeline and change its follow-up date. Uses local simulated data."], "3d/leads/cover.png", "3d/leads/");
-  add("three-match", "web", ["Звірка прайсів", "Price list matching"], ["3D-термінал", "3D terminal"], ["Погодьте спірну пару й експортуйте результат. Дані змодельовані локально.", "Review a disputed match and export the results. Uses local simulated data."], "3d/match/cover.png", "3d/match/");
-  add("three-equipment", "web", ["Підбір обладнання", "Equipment selection"], ["Каталог насосів", "Pump catalog"], ["Огляньте вузли насоса в 3D й додайте модель до запиту. Дані змодельовані локально.", "Inspect pump components in 3D and add a model to an enquiry. Uses local simulated data."], "3d/equipment/cover.png", "3d/equipment/");
-  add("three-booking", "web", ["Запис у студію", "Studio booking"], ["3D-план", "3D floor plan"], ["Виберіть майстра на плані та забронюйте вільний час. Дані змодельовані локально.", "Choose a barber on the floor plan and book an available slot. Uses local simulated data."], "3d/booking/cover.png", "3d/booking/");
+  add("three-leads", "web", ["Кабінет заявок", "Lead workspace"], ["3D-воронка", "3D pipeline"], ["Статуси заявок і дати контакту.", "Lead status and follow-up dates."], "3d/leads/cover.png", "3d/leads/");
+  add("three-match", "web", ["Звірка прайсів", "Price list matching"], ["3D-термінал", "3D terminal"], ["Зіставлення цін і експорт CSV.", "Price matching and CSV export."], "3d/match/cover.png", "3d/match/");
+  add("three-equipment", "web", ["Підбір обладнання", "Equipment selection"], ["Каталог насосів", "Pump catalog"], ["Характеристики насосів і запит на підбір.", "Pump specifications and enquiries."], "3d/equipment/cover.png", "3d/equipment/");
+  add("three-booking", "web", ["Запис у студію", "Studio booking"], ["3D-план", "3D floor plan"], ["Вибір майстра й часу запису.", "Barber selection and appointment booking."], "3d/booking/cover.png", "3d/booking/");
   add('catalog','web',['ЖАР','ZHAR'],['Крамниця кави','Coffee shop'],
     ['Якщо забули назву кави, спробуйте знайти її за смаком. Наприклад, введіть «фундук».','Forgot the name of a coffee? Try searching by tasting note, like “фундук” for hazelnut.'],
     'catalog-cover.png','catalog.html');
