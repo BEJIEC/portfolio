@@ -1,8 +1,8 @@
-# Кадролад · Kadrolad
+# Владислав · Vladyslav
 
 [Портфоліо](https://bejiec.github.io/portfolio/) · [English](https://bejiec.github.io/portfolio/?lang=en)
 
-Створюємо сайти й Telegram-ботів, автоматизуємо облік і звіти. У галереї можна спробувати запис у барбершопі, розрахувати вартість прибирання або завантажити таблицю для планування закупівель.
+Я Владислав, фронтенд-розробник із 8 роками досвіду. Працюю з React і TypeScript. Розробляю вебзастосунки та інтерфейси, підключаю API й допомагаю розвивати наявні продукти.
 
 [Звірка каталогів](https://bejiec.github.io/portfolio/match.html) порівнює два файли CSV або JSON за моделлю й обсягом у вашому браузері. Результат можна зберегти у CSV.
 
@@ -10,7 +10,7 @@
 
 ## English
 
-We build websites and Telegram bots and automate reports. Explore the gallery to try a barbershop booking flow, estimate a cleaning fee or download a spreadsheet for planning purchases.
+I'm a frontend developer with 8 years of experience. I build web applications, connect interfaces to APIs, and help improve existing products with React and TypeScript.
 
 [Compare catalogs](https://bejiec.github.io/portfolio/match.html?lang=en) matches two CSV or JSON files by model and capacity in your browser. You can export the results as CSV.
 

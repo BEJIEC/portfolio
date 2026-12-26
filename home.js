@@ -1,8 +1,37 @@
 (()=>{
 const $=s=>document.querySelector(s),{works,href}=window.gallery;
 const copy=[
-['Кадролад','Роботи','Про нас','Портфоліо','Створюємо сайти, Telegram-ботів і міні-CRM. Автоматизуємо облік і звіти в Excel та Google Sheets.','Нагору ↑','Допомагаємо бізнесу працювати із заявками. Наприклад, для запуску курсу можемо створити сторінку запису, зібрати заявки в таблиці й налаштувати сповіщення в Telegram.','Беремося й за окремі завдання. Якщо звіт забирає пів ранку, допоможемо автоматизувати його в Excel або Google Sheets.','Сітка','Список','Зупинити рух','Закрити','Відновити рух'],
-['Kadrolad','Work','About us','Portfolio','We build websites, Telegram bots and small CRM systems. We automate reporting in Excel and Google Sheets.','Back to top ↑','We help businesses manage enquiries. For a course launch, we can build a sign-up page, collect registrations in one spreadsheet and send Telegram alerts.','We also take on individual tasks. If a report takes up half your morning, we can help automate it in Excel or Google Sheets.','Grid','List','Pause motion','Close','Resume motion']];
+  [
+    "Владислав",
+    "Роботи",
+    "Про мене",
+    "Портфоліо",
+    "Я Владислав, фронтенд-розробник із 8 роками досвіду. Працюю з React і TypeScript. Розробляю вебзастосунки та інтерфейси, підключаю API й допомагаю розвивати наявні продукти.",
+    "Нагору ↑",
+    "На фрилансі брався за різні проєкти — від окремих доробок до запуску з нуля. Маю досвід менеджменту проєктів. Можу самостійно уточнити вимоги, розбити роботу на етапи й довести її до релізу. Активно користуюся ШІ й легко адаптую його до різних завдань.",
+    "Відкритий до разових задач і довгострокової співпраці.",
+    "Сітка",
+    "Список",
+    "Зупинити рух",
+    "Закрити",
+    "Відновити рух"
+  ],
+  [
+    "Vladyslav",
+    "Work",
+    "About me",
+    "Portfolio",
+    "I'm a frontend developer with 8 years of experience. I build web applications, connect interfaces to APIs, and help improve existing products with React and TypeScript.",
+    "Back to top ↑",
+    "I've taken on a range of freelance projects, from targeted fixes to new builds. My project management experience helps me clarify requirements, scope milestones, and keep work moving through release. I use AI regularly and adapt it to the task at hand.",
+    "I'm open to focused assignments and ongoing collaboration.",
+    "Grid",
+    "List",
+    "Pause motion",
+    "Close",
+    "Resume motion"
+  ]
+];
 const filters={all:['Усі','All'],web:['Сайти','Websites'],bots:['Боти','Bots'],data:['Таблиці й CRM','Sheets & CRM']};
 const params=new URLSearchParams(location.search);
 let lang=params.get('lang')==='en'?'en':'uk',layout=params.get('layout')==='list'?'list':'grid';

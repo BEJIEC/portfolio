@@ -491,7 +491,7 @@ function mapping(s){
 }
 function translate(){
  document.documentElement.lang=langs[lang];$('#language').value=langs[lang];
- document.title=t('title')+' · '+(lang===1?'Kadrolad':'Кадролад');
+ document.title=t('title')+' · '+(lang===1?'Vladyslav':'Владислав');
  $('meta[name=description]').content=t('intro');
  document.querySelectorAll('[data-t]').forEach(n=>n.textContent=t(n.dataset.t));
  for(const s of sources){
@@ -580,7 +580,7 @@ $('#search').oninput=()=>{page=0;render()};
 for(const [sel,delta] of [['#prev',-1],['#next',1]])$(sel).onclick=()=>{page+=delta;render();$('#results').scrollIntoView()};
 $('#save').onclick=()=>{
  if(!visible.length)return;
- const link=el('a');link.download='kadrolad-'+filter+'.csv';
+ const link=el('a');link.download='catalog-'+filter+'.csv';
  const url=URL.createObjectURL(new Blob([exportText(visible,t)],{type:'text/csv;charset=utf-8'}));
  link.href=url;link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);
 };
