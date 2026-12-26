@@ -1,9 +1,7 @@
 // A closed tubular trefoil, lit and shaded in view space. No external WebGL dependencies.
-(()=>{
- const canvas=document.querySelector('#knot'), pause=document.querySelector('#motion');
+export function prepareSculpture(canvas,art,unavailable){
  const motion=matchMedia('(prefers-reduced-motion: reduce)');
- if(!canvas||motion.matches||navigator.connection?.saveData) return;
- const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true,failIfMajorPerformanceCaveat:true});
  if(!gl)return;
  const program=gl.createProgram();
  function attach(type,src){
@@ -74,13 +72,14 @@
  });
  gl.enable(gl.DEPTH_TEST);
  const turn=gl.getUniformLocation(program,'turn');
- let playing=true,visible=true,frame=0,last=0,phase=0,x=0,y=0,tx=0,ty=0;
+ let playing=false,visible=true,frame=0,last=0,phase=0,x=0,y=0,tx=0,ty=0;
  function draw(){
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
    gl.uniform3f(turn,.47+.17*s(phase)+y,-.19+.2*s(phase*.77)+x,-.34+.15*s(phase*.6));
    gl.drawElements(gl.TRIANGLES,faces.length,gl.UNSIGNED_SHORT,0)
  }
  function resize(){
+   if(!playing)return;
    const scale=Math.min(devicePixelRatio,2);
    canvas.width=Math.min(1450,Math.round(canvas.clientWidth*scale));canvas.height=Math.round(canvas.width*.66667);
    gl.viewport(0,0,canvas.width,canvas.height);draw()
@@ -102,11 +101,26 @@
    tx=(e.offsetX/canvas.clientWidth-.5)*.86;ty=(e.offsetY/canvas.clientHeight-.5)*.75
  });
  canvas.addEventListener('pointerleave',()=>tx=ty=0);
- const toggle=()=>{pause.setAttribute('aria-pressed',String(!playing));run()};
- pause.onclick=()=>{playing=!playing;toggle()};
- motion.addEventListener('change',e=>{if(e.matches){playing=false;toggle()}});
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;run()}).observe(canvas);
- new ResizeObserver(resize).observe(canvas);
- canvas.addEventListener('webglcontextlost',()=>{playing=false;run();canvas.hidden=pause.hidden=true});
- resize();canvas.style.opacity=1;pause.hidden=false;toggle();
-})();
+ function setPlaying(next){
+   playing=next;
+   if(playing)resize();
+   art.toggleAttribute('data-playing',playing);
+   run();
+ }
+ function respectMotionPreference(event){
+   if(event.matches)setPlaying(false);
+ }
+ motion.addEventListener('change',respectMotionPreference);
+ const intersectionObserver=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;run()});
+ intersectionObserver.observe(canvas);
+ const resizeObserver=new ResizeObserver(resize);
+ resizeObserver.observe(canvas);
+ canvas.addEventListener('webglcontextlost',()=>{
+   setPlaying(false);
+   intersectionObserver.disconnect();
+   resizeObserver.disconnect();
+   motion.removeEventListener('change',respectMotionPreference);
+   unavailable();
+ },{once:true});
+ return ()=>setPlaying(!playing);
+}

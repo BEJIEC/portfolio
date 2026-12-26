@@ -13,7 +13,10 @@ const copy=[
     "Сітка",
     "Список",
     "Закрити",
-    "Обговорити проєкт"
+    "Обговорити проєкт",
+    "Запустити 3D-анімацію",
+    "Призупинити 3D-анімацію",
+    "3D-анімація недоступна"
   ],
   [
     "Vladyslav",
@@ -27,7 +30,10 @@ const copy=[
     "Grid",
     "List",
     "Close",
-    "Discuss a project"
+    "Discuss a project",
+    "Play 3D animation",
+    "Pause 3D animation",
+    "3D animation unavailable"
   ]
 ];
 const filters={all:['Усі','All'],web:['Сайти','Websites'],bots:['Боти','Bots'],data:['Таблиці й CRM','Sheets & CRM']};
@@ -43,6 +49,39 @@ function cover(w){
  if(w.id==='misto')return '<i><img src="misto.png" alt=""></i>';
  return '<img loading="lazy" src="'+w.cover+'" alt="">';
 }
+const motion=$('#motion'),art=motion?.parentElement,motionStatus=$('#motion-status');
+let togglePlayback;
+function syncMotionLabel(){
+ if(!motion)return;
+ const labels=copy[+(lang==='en')];
+ motion.ariaLabel=labels[art.hasAttribute('data-playing')?13:12];
+ motionStatus.textContent=motion.hidden?labels[14]:'';
+}
+function motionUnavailable(){
+ art.removeAttribute('data-playing');
+ motion.hidden=true;
+ syncMotionLabel();
+}
+motion?.addEventListener('click',async ()=>{
+ if(!togglePlayback){
+   motion.disabled=true;
+   try{
+     const {prepareSculpture}=await import('./sculpture.js?v=motion-opt-in');
+     togglePlayback=prepareSculpture($('#knot'),art,motionUnavailable);
+   }catch{
+     motionUnavailable();
+     return;
+   }finally{
+     motion.disabled=false;
+   }
+   if(!togglePlayback){motionUnavailable();return}
+ }
+ togglePlayback();
+});
+if(motion){
+ motion.hidden=false;
+ new MutationObserver(syncMotionLabel).observe(art,{attributeFilter:['data-playing']});
+}
 function draw(){
  const i=+(lang==='en'),t=copy[i];
  document.documentElement.lang=lang;
@@ -56,6 +95,7 @@ function draw(){
  $('#lang').ariaLabel=i?'Українською':'English';
  $('.brand').href='index.html'+(i?'?lang=en':'');
  $('dialog button').ariaLabel=t[10];
+ syncMotionLabel();
  for(const [j,mode] of ['grid','list'].entries()){
    const button=$('#layout-'+mode);
    button.setAttribute('aria-pressed',mode===layout);button.ariaLabel=t[8+j];
