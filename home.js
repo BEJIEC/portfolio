@@ -51,7 +51,7 @@ function draw(){
  $('meta[property="og:description"]').content=t[4];
  $('meta[property="og:title"]').content=document.title;
  $('meta[property="og:site_name"]').content=t[0];
- document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t[n.dataset.i]);
+ document.querySelectorAll('[data-i]').forEach(n=>n.textContent=t[n.dataset.i==='13'?11:n.dataset.i]);
  $('#lang span').textContent=i?'UA':'EN';
  $('#lang').ariaLabel=i?'Українською':'English';
  $('.brand').href='index.html'+(i?'?lang=en':'');
