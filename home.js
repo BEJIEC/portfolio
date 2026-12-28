@@ -50,37 +50,52 @@ function cover(w){
  return '<img loading="lazy" src="'+w.cover+'" alt="">';
 }
 const motion=$('#motion'),art=motion?.parentElement,motionStatus=$('#motion-status');
-let togglePlayback;
+let worker,requested=false,inView=false,revision=0;
 function syncMotionLabel(){
  if(!motion)return;
  const labels=copy[+(lang==='en')];
- motion.ariaLabel=labels[art.hasAttribute('data-playing')?13:12];
+ motion.ariaLabel=labels[requested?13:12];
  motionStatus.textContent=motion.hidden?labels[14]:'';
 }
-function motionUnavailable(){
- art.removeAttribute('data-playing');
- motion.hidden=true;
- syncMotionLabel();
-}
-motion?.addEventListener('click',async ()=>{
- if(!togglePlayback){
-   motion.disabled=true;
-   try{
-     const {prepareSculpture}=await import('./sculpture.js?v=motion-opt-in');
-     togglePlayback=prepareSculpture($('#knot'),art,motionUnavailable);
-   }catch{
-     motionUnavailable();
-     return;
-   }finally{
-     motion.disabled=false;
-   }
-   if(!togglePlayback){motionUnavailable();return}
- }
- togglePlayback();
-});
 if(motion){
- motion.hidden=false;
- new MutationObserver(syncMotionLabel).observe(art,{attributeFilter:['data-playing']});
+ const canvas=$('#knot');
+ const preference=matchMedia('(prefers-reduced-motion: reduce)');
+ const active=()=>requested&&inView&&!document.hidden;
+ function unavailable(){
+   worker?.terminate();worker=null;requested=false;
+   art.removeAttribute('data-playing');
+   art.removeAttribute('data-requested');
+   motion.hidden=true;syncMotionLabel();
+ }
+ function update(surface){
+   if(!worker)return;
+   if(!active())art.removeAttribute('data-playing');
+   worker.postMessage({canvas:surface,active:active(),revision:++revision,
+     width:Math.max(1,Math.min(720,Math.round(art.clientWidth*Math.min(devicePixelRatio,1.25))))},surface?[surface]:[]);
+ }
+ function playback(next){
+   requested=next;
+   art.toggleAttribute('data-requested',next);
+   syncMotionLabel();
+   try{
+     if(!worker&&next){
+       worker=new Worker('./knot-worker.js?v=1',{type:'module'});
+       worker.onerror=unavailable;
+       worker.onmessage=({data})=>{
+         if(data.failed){unavailable();return}
+         if(data.revision===revision&&active())art.setAttribute('data-playing','');
+       };
+       update(canvas.transferControlToOffscreen());
+     }else update();
+   }catch{unavailable()}
+ }
+ motion.hidden=!(window.Worker&&canvas.transferControlToOffscreen);
+ motion.onclick=()=>playback(!requested);
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update()}).observe(art);
+ new ResizeObserver(()=>update()).observe(art);
+ document.addEventListener('visibilitychange',()=>update());
+ preference.addEventListener('change',()=>{if(preference.matches)playback(false)});
+ window.addEventListener('pagehide',()=>playback(false));
 }
 function draw(){
  const i=+(lang==='en'),t=copy[i];
