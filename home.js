@@ -67,12 +67,12 @@ if(motion){
    art.removeAttribute('data-requested');
    motion.hidden=true;syncMotionLabel();
  }
- function update(surface){
+ const syncPlayback = (surface) => {
    if(!worker)return;
    if(!active())art.removeAttribute('data-playing');
    worker.postMessage({canvas:surface,active:active(),revision:++revision,
      width:Math.max(1,Math.min(720,Math.round(art.clientWidth*Math.min(devicePixelRatio,1.25))))},surface?[surface]:[]);
- }
+ };
  function playback(next){
    requested=next;
    art.toggleAttribute('data-requested',next);
@@ -85,15 +85,15 @@ if(motion){
          if(data.failed){unavailable();return}
          if(data.revision===revision&&active())art.setAttribute('data-playing','');
        };
-       update(canvas.transferControlToOffscreen());
-     }else update();
+       syncPlayback(canvas.transferControlToOffscreen());
+     }else syncPlayback();
    }catch{unavailable()}
  }
  motion.hidden=!(window.Worker&&canvas.transferControlToOffscreen);
  motion.onclick=()=>playback(!requested);
- new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;update()}).observe(art);
- new ResizeObserver(()=>update()).observe(art);
- document.addEventListener('visibilitychange',()=>update());
+ new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;syncPlayback()}).observe(art);
+ new ResizeObserver(()=>syncPlayback()).observe(art);
+ document.addEventListener('visibilitychange',()=>syncPlayback());
  preference.addEventListener('change',()=>{if(preference.matches)playback(false)});
  window.addEventListener('pagehide',()=>playback(false));
 }
